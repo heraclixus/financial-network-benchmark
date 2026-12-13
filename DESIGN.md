@@ -370,12 +370,17 @@ Each task has one dataset, so version 1 supports statements about that dataset o
   25,826 company-years, 441 new cases (1.7%).
 - **Target.** A first positive label in t+1. Repeats are excluded: 68% of positives are positive again the
   next year, so including them would reward memory.
-- **Evaluation.** Rolling origin: for each test year 2019, 2020, 2021 (142 new cases), train on what was known
-  before it. 2022 is reported apart. Intervals from a bootstrap over companies, not company-years.
+- **Evaluation.** Rolling origin: for each target year, train on what was known at the end of the year before.
+  **Headline: target years 2020 and 2021 together, 94 new cases**, metrics computed within each year. 2022 is
+  reported apart, and 2019 only for d = 0 and 1: labels start in 2014, so with d = 2 no training row for 2019
+  can have a known past event. Even for 2020 only 18 new cases in training have one. Intervals from a
+  bootstrap over companies, not company-years.
 - **Delay d.** Labels of all companies, the neighbors' included, are known only up to year t-d, with d = 0, 1, 2.
   **d = 2 is the headline until the real lag is measured**; d = 0 is an optimistic bound. Reason: new cases
   fall from 2.9% (2016) to 0.5% (2022), which is what we would see if labels sit on the year of the offence
   and penalties follow years later. The penalty announcements should give both dates: read a sample.
+- **Features.** Ranks within the year, because accounting rules and missing columns change between years. 46
+  ratios that divide by the company's *latest* share capital are left out: they may not be as-of.
 - **Metrics.** AUROC, AUPRC, precision and recall in the top 1% (about 35 companies a year).
 
 | New cases per target year | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
@@ -397,8 +402,30 @@ through one shared entity with at most 20 links; auditor links are left out.
 | related-party only | 2 | 29 / 131 | 1.52 | 0.04 |
 
 The signal is weak, and with a realistic delay it is not established except for related-party links, on 29
-cases and without correction for the several tests run. "Links add little once labels are late" is a
-possible result of B1 and worth reporting.
+cases and without correction for the several tests run.
+
+**First result** (benchmark code; `results/spread.json`, all rows with `python -m benchmark.tables`). Target years
+2020 and 2021, 94 new cases among 7,151 companies at risk (1.3%), AUROC:
+
+| Delay | Method | 1 own features | 2 + linked features | 3 + past events | 4 rewired | 3 minus 2 (95%) |
+|---|---|---|---|---|---|---|
+| 0 | boosted trees | 0.700 | 0.697 | 0.693 | 0.700 | -0.019 to +0.011 |
+| 0 | stacked | | 0.702 | 0.695 | 0.699 | -0.015 to +0.004 |
+| **2** | boosted trees | 0.680 | 0.678 | 0.675 | 0.680 | -0.020 to +0.014 |
+| **2** | stacked | | 0.683 | 0.681 | 0.671 | -0.023 to +0.017 |
+
+- A company's own accounts carry some signal: AUROC near 0.7, and 6% precision in the top 1% at d = 2.
+- **Links add nothing to it**: neither the linked companies' features nor their past events, at any delay, with
+  any method. Counting linked companies with a past event is at chance (0.50 to 0.52).
+- **Not evidence that nothing spreads.** With a planted effect (`results/spread_power.json`) the headline test finds
+  a ratio of 1.5 in 5 to 18% of trials, 2 in 18 to 63%, 3 in 43 to 80%, depending on delay and link type. The
+  pilot's ratios of 1.2 to 1.5 are below what 94 cases can show. Without an effect it raises a false alarm in 2.5%.
+
+Consequences, proposed:
+- Report two questions apart. *Is there an association?* Matched ratio over all years, 441 cases. *Is it useful?*
+  The prediction task above.
+- More cases are worth more than more methods. Extend the labels past 2022 from the regulators' announcements,
+  which would also settle the delay. Temporal GNNs for B1 wait until then.
 
 ### 7.2 B2: where stolen money goes
 
@@ -435,8 +462,10 @@ links. Every method runs on the same inputs, added one at a time:
 We speak of a **network effect** only if 3 beats both 2 and 4. Even then the claim is prediction, not cause:
 this data cannot exclude that regulators or tracing firms look next at whoever is linked.
 
-Methods: logistic regression and boosted trees on inputs 1 to 4; a count of exposed links as the floor; one
-GNN on yearly snapshots and one event-based temporal GNN. Rules of 5.4 apply.
+Methods: logistic regression and boosted trees on inputs 1 to 4; a count of linked companies with a past event
+as the floor; one GNN on yearly snapshots and one event-based temporal GNN. Rules of 5.4 apply. A few event
+columns among 1,500 others can be missed by a learner, and "no effect" would then mean "not looked at". So a
+**stacked** model is added: a small logistic regression on the out-of-fold score of input 2 and the event columns.
 
 ### 7.4 Datasets considered
 
@@ -539,7 +568,7 @@ Venue: a datasets-and-benchmarks track (NeurIPS or KDD). To decide with the time
 6. **Method families.** Unsupervised and training-free under L0; GNNs under L1 and L2; the rest.
 7. **Track B.** Can start once FiGraph is converted, independent of steps 4 to 6. First the penalty dates (7.1) and
    the letters to the authors of BybitML, AMLBench and SMEsD, because answers take time; then inputs 1 to 4 with
-   boosted trees. Add temporal GNNs only if input 3 shows something.
+   boosted trees (done for B1: no gain from links, so no temporal GNN there yet). Next: B2.
 8. **Secondary graphs.**
 9. **Tables, figures, paper.**
 
