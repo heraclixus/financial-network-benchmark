@@ -2,7 +2,7 @@
 
     python -m benchmark.diagnostics.edge_control <graph> <file or folder>      writes results/edge_control/<graph>.json
 
-    elliptic, elliptic_wallets   folder of benchmark/datasets/elliptic.py
+    elliptic, elliptic_wallets, elliptic_wallets_as_of   folder of benchmark/datasets/elliptic.py
     bitcoin_m                    file of benchmark/datasets/bitcoin_m.py
     t_finance, fdcompcn          files of benchmark/datasets/convert_dgl.py
     dgraph_fin                   dgraphfin.npz
@@ -205,6 +205,48 @@ def elliptic_wallets(folder: str) -> dict[str, Task]:
     return {"payer label": Task(x=g.x, y=g.payer, links=p[["a", "b"]].to_numpy().T, directed=True, stratum=p.step.to_numpy(), owner=g.entity, in_time=[g.time_order("payer")])}
 
 
+def elliptic_wallets_as_of(folder: str) -> dict[str, Task]:
+    """The same labels and the same test addresses, without the future (benchmark/datasets/elliptic_as_of.py).
+
+    The first task is the one to quote. An address is scored at the end of the step of the payment that gives its label,
+    on its features and its neighbors' at that moment and on the links of that step. The others change one thing each.
+    """
+    from benchmark.datasets.elliptic import LAST_TRAIN_STEP, load
+    from benchmark.datasets.elliptic_as_of import states, until, whole_life
+
+    g = load(folder)
+    n, moment = len(g.payer), g.label_step("payer")
+    train, test = g.time_order("payer")
+    p = g.payments()
+    p = p.assign(step=g.tx_step[p.t])
+
+    keys, x = states(g)
+    a, step = keys.a.to_numpy(), keys.step.to_numpy()
+    scored = step == moment[a]
+    by_step = p[["a", "b", "step"]].drop_duplicates()
+    row = np.full((n, step.max() + 1), -1)
+    row[a, step] = np.arange(len(a))
+    at_moment = dict(
+        y=np.where(scored, g.payer[a], -1), links=np.stack([row[by_step.a, by_step.step], row[by_step.b, by_step.step]]), directed=True,
+        stratum=by_step.step.to_numpy(), owner=g.entity[a], in_time=[(scored & train[a], scored & test[a])],
+    )
+
+    first = lambda q: q.groupby(["a", "b"], sort=False).step.min().reset_index()
+    early, late = first(p[p.step <= LAST_TRAIN_STEP]), first(p)
+    ends = lambda q: q[["a", "b"]].to_numpy().T
+    life, nobody = whole_life(g), np.zeros(n, bool)
+    return {
+        "as of the labeling payment": Task(x=x, **at_moment),
+        "links as of the labeling payment, features over the whole life": Task(x=life[a], **at_moment),
+        "training as of the split, test as of the end": Task(  # every address twice: at the split and at the end
+            x=np.vstack([until(g, LAST_TRAIN_STEP), life]), y=np.r_[np.where(train, g.payer, -1), np.where(test, g.payer, -1)],
+            links=np.hstack([ends(early), ends(late) + n]), directed=True, stratum=np.r_[early.step, late.step + 100], owner=np.r_[g.entity, g.entity],
+            in_time=[(np.r_[train, nobody], np.r_[nobody, test])],
+        ),
+        "whole life, with the as-of recipe": Task(x=life, y=g.payer, links=ends(late), directed=True, stratum=late.step.to_numpy(), owner=g.entity, in_time=[(train, test)]),
+    }
+
+
 def bitcoin_m(path: str) -> dict[str, Task]:
     from benchmark.datasets.bitcoin_m import load
 
@@ -262,7 +304,7 @@ def figraph() -> dict[str, Task]:
     return {"published label": Task(x, g.y.astype(np.int64), np.array(links).T, directed=False, stratum=np.array(year_of), owner=g.group.astype(np.int64), in_time=in_time)}
 
 
-GRAPHS = {f.__name__: f for f in (elliptic, elliptic_wallets, bitcoin_m, t_finance, fdcompcn, dgraph_fin, figraph)}
+GRAPHS = {f.__name__: f for f in (elliptic, elliptic_wallets, elliptic_wallets_as_of, bitcoin_m, t_finance, fdcompcn, dgraph_fin, figraph)}
 
 
 def main(graph: str, *source: str) -> None:

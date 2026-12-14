@@ -9,3 +9,4 @@ redistributed here.
 | `figraph_spread.py` | 7.1, "Is there a signal?" and the table of new cases | `data/<year>/` of https://github.com/XiaoguangWang23/FiGraph |
 | `bybit_label_audit.py` | 7.2 | `Bybit-EC/each_day/*.parquet` and `Bybit-BC/Tx_info_Bitcoin.csv` of BybitML, linked from https://arxiv.org/abs/2608.17355 |
 | `berka_network.py` | 7.4, Berka row | `trans.csv`, `loan.csv` of https://github.com/myloginid/Berka-Banking-Demo |
+| `wallet_owner_check.py` | 6.3, the ten owners behind the two ways of counting | the Elliptic++ files of `benchmark/datasets/elliptic.py` |

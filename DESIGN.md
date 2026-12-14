@@ -260,7 +260,7 @@ result on companies never penalized before is reported beside it.
 | Dataset | Sources | Time used, and what is open |
 |---|---|---|
 | Elliptic | R, N, T, T+d | step 34 of 49 (the literature's split). Features are anonymized and an audit finds test-period information in them: marked "not as-of" |
-| Elliptic++ wallets | R, N, T, T+d | an address's first time step. Payer label (6.1); no grouped split exists for the published one. As-of features from the audit's released code |
+| Elliptic++ wallets | R, N, T, T+d | an address's first time step. Payer label (6.1); no grouped split exists for the published one. As-of features rebuilt from the transactions (6.3) |
 | FiGraph | R, T, T+d | year. Check whether a label sits on the year of the offence or of the penalty |
 | DGraph-Fin | R, N; T to pilot | a borrower's first outgoing edge: contacts are required before a loan application. Labels carry no date. Contact counts with and without contacts added later (6.2) |
 | Bitcoin-M | R by wallet only (6.1) | the window is too short for a past and a future, and a first transaction inside it is not the address's first |
@@ -425,7 +425,7 @@ published rule leaves unknown. The task gets harder in time order, as the table 
 for comparison with earlier work.
 
 Not settled:
-- The features used here are the published lifetime values, so the time-ordered rows are not as-of.
+- The features used here are the published lifetime values, so the time-ordered rows are not as-of. 6.3 has as-of ones.
 - Our time-ordered F1 on the published label with features only is 0.41; the published audit has 0.26 to 0.29 (5.2).
   Model and unit (one row per address here) differ. Reconcile before either is quoted.
 - Shared transactions that mix strangers' inputs (CoinJoin) would join wallets wrongly. No mixed wallet was found, but
@@ -504,8 +504,8 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 
 | Graph | Split | Features | + number of links | + neighbors' features | same, rewired | Gain from who is linked |
 |---|---|---|---|---|---|---|
-| Elliptic++ wallets, payer label | time order | 0.401 | 0.392 | 0.710 | 0.366 | **+0.337** (+0.264 to +0.404) |
-| | owners held out | 0.899 | 0.917 | 0.947 | 0.913 | **+0.038** (+0.031 to +0.044) |
+| Elliptic++ wallets, payer label, as-of | time order | 0.404 | 0.442 | 0.718 | 0.443 | **+0.264** (+0.240 to +0.334) |
+| | owners held out | 0.915 | 0.931 | 0.953 | 0.927 | **+0.028** (+0.019 to +0.035) |
 | Bitcoin-M | wallets held out | 0.574 | 0.578 | 0.672 | 0.569 | **+0.109** (+0.087 to +0.126) |
 | T-Finance, `x1` above 38 | random | 0.230 | 0.512 | 0.612 | 0.488 | **+0.095** (+0.054 to +0.190) |
 | T-Finance, all accounts | random | 0.828 | 0.890 | 0.907 | 0.886 | **+0.018** (+0.012 to +0.026) |
@@ -516,10 +516,10 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 | | time order | 0.313 | 0.311 | 0.284 | 0.262 | +0.020 (-0.017 to +0.039) |
 
 - **Who is linked helps on every payment graph and on the loan graph**, in every draw of the rows in bold.
-- **It is not an owner compared with itself.** Without links inside one owner the gain is +0.304 and +0.037 on the wallets,
+- **It is not an owner compared with itself.** Without links inside one owner the gain is +0.299 and +0.027 on the wallets,
   +0.093 on Bitcoin-M and +0.010 on Elliptic.
-- **On the wallet graph the links are worth most in time order.** Resampling the owners of the test nodes gives +0.295 to
-  +0.348. Counted by address the gain is about as large (+0.309) but much less certain (+0.139 to +0.431).
+- **On the wallet graph the links are worth most in time order, and the gain survives without the future** (next table).
+  It holds per owner, not per address.
 - **T-Finance and DGraph-Fin gain at least as much from the number of links as from who is linked**: 0.230 to 0.512 and
   0.026 to 0.035. On DGraph-Fin part of that count comes from after the loan (6.2).
 - **On the company graphs neighbors add nothing.** In time order on FiGraph real links do less harm than rewired ones, but
@@ -527,8 +527,36 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 - Elliptic's published features already hold 72 statistics of linked transactions. With them as own features the gain
   is +0.006 in time order.
 
-Limits: one learner and one-step means, so this is a floor for what graph methods can use, not a ceiling. The wallet
-features cover an address's whole life, its neighbors' too, so the time-ordered rows are not as-of.
+**The wallet graph without the future** (run on 2026-12-14, `results/edge_control/elliptic_wallets_as_of.json`). The published
+features repeat whole-life values at every time step. `benchmark/datasets/elliptic_as_of.py` rebuilds each address as it
+stood at the end of any step: the 35 columns that do not depend on amounts equal the published ones for at least 98% of
+addresses. The files do not say how much each address paid or received, so a transaction's amount is divided equally among
+its payers, or receivers; leaving unknown amounts blank would show which addresses stay active later. An address is scored
+at the end of the step of the payment that gives its label, on that step's links and on everyone's history up to then.
+This was fixed as the number to quote before the run. The training and test addresses are the same in every row.
+
+| Gain from who is linked, time order | Every owner once | Every address once |
+|---|---|---|
+| published features, all links | +0.337 (+0.264 to +0.404) | +0.309 (+0.240 to +0.379) |
+| rebuilt features over the whole life, all links | +0.293 (+0.254 to +0.352) | +0.121 (+0.096 to +0.155) |
+| the same, links of the scored step only | +0.278 (+0.197 to +0.346) | +0.123 (+0.088 to +0.184) |
+| **features as of the scored step as well** | **+0.264** (+0.240 to +0.334) | +0.037 (-0.002 to +0.087) |
+| other cut: training as of step 34, test as of the end | +0.284 (+0.228 to +0.312) | -0.029 (-0.070 to +0.052) |
+
+- **Per owner the gain holds**: +0.240 to +0.296 when the owners of the test nodes are resampled. More than half of the
+  drop from +0.337 comes with the equal division of amounts, not with removing the future; each step is within the spread
+  of the draws.
+- **Per address it does not**: resampling owners gives -0.034 to +0.155, so no gain can be claimed. Numbers of links
+  alone reach 0.617 there, real links 0.654.
+- **The two disagree because of ten owners.** They hold 54% of the 4,150 illicit test addresses, while 799 of the 990
+  illicit owners have one address. Without the ten, the as-of gain per address is +0.23. This was looked at after the
+  result (`pilot/wallet_owner_check.py`), so it explains and does not test. Who is linked helps to find the many small
+  owners; about the few large ones this graph cannot decide.
+- The headline for this graph is the as-of row, always printed with both ways of counting.
+
+Limits: one learner and one-step means, so this is a floor for what graph methods can use, not a ceiling. On the as-of
+wallet graph links of earlier steps are left out, which touches the few addresses labeled after their first step (4% of
+licit and 0.2% of illicit training addresses). Within a step, payments after the labeling one are included.
 
 **For the benchmark:** every graph method is printed with three yardsticks, not one: features, features and numbers of links,
 and the same method on rewired links.
@@ -753,7 +781,7 @@ Venue: a datasets-and-benchmarks track (NeurIPS or KDD). To decide with the time
 3. **Protocols and metrics.** Fixed test sets, draws, time splits with the as-of rule, delay, grouped splits,
    fraud-only labels, alert-budget metrics, tests.
 4. **Diagnostics.** Items 1, 2, 4, 7 and 8 have first results (6.1 to 6.3). Left: structure, drift, and the features-only ceiling
-   per label regime. As-of features for the wallet graph come first, because its largest gain rests on them.
+   per label regime. As-of features for the wallet graph are done (6.3).
 5. **Yardsticks.** Features-only trees, trees with neighbor aggregation, label propagation and the label-free
    reference, under every protocol. These alone already answer the paper's questions (a) to (c) in outline.
 6. **Method families.** Unsupervised and training-free under L0; GNNs under L1 and L2; the rest.

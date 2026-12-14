@@ -6,7 +6,8 @@ Working so far:
 - the FiGraph converter and task B1 (does a company without a fraud label get one next year?);
 - label audits of the six core graphs and FDCompCN, which left the core (DESIGN.md 6.1 and 6.2): what their labels measure, how far one-line rules get,
   and what is left of a score when whole wallets, companies or the future are held out;
-- a control that separates the number of links from who is linked, on all seven graphs (DESIGN.md 6.3).
+- a control that separates the number of links from who is linked, on all seven graphs (DESIGN.md 6.3);
+- the Elliptic++ wallet features rebuilt as they stood at each time step, since the published ones cover the whole life.
 
 ```
 uv sync

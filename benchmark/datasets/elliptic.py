@@ -37,6 +37,7 @@ class Elliptic:
     tx_x: np.ndarray  # the 93 local, then the 72 aggregate features; the aggregates are statistics of linked transactions
     tx_links: np.ndarray  # (2, E) a transaction whose output the other one spends
     tx_entity: np.ndarray  # the party that pays, -1 if no input address is listed
+    tx_money: dict[str, np.ndarray]  # bitcoin paid, received and left as fee
     source: np.ndarray  # wallet labels, by address
     payer: np.ndarray
     entity: np.ndarray  # addresses that pay together
@@ -93,6 +94,7 @@ def load(folder: str | Path) -> Elliptic:
         tx_x=features[[c for c in features if c.startswith(("Local_", "Aggregate_"))]].to_numpy(np.float32),
         tx_links=np.stack([tx[links.iloc[:, i]].to_numpy() for i in (0, 1)]),
         tx_entity=tx_entity,
+        tx_money={k: features[c].to_numpy() for k, c in (("paid", "in_BTC_total"), ("received", "out_BTC_total"), ("fee", "fees"))},
         source=wallets["class"].map(LABEL).to_numpy(),
         payer=np.where(pays_in(1), 1, np.where(pays_in(0), 0, -1)),
         entity=entity,
