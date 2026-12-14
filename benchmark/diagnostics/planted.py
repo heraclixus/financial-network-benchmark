@@ -3,6 +3,7 @@
     python -m benchmark.diagnostics.planted elliptic_wallets_as_of <folder> [plants]     writes results/planted/<graph>.json
     python -m benchmark.diagnostics.planted t_finance <file> [plants]
     python -m benchmark.diagnostics.planted <graph> <source> <plants> ten                 writes results/planted/<graph>_ten_draws.json
+    python -m benchmark.diagnostics.planted <graph> <source> <plants> held_out            owners held out instead of time order; writes <graph>_owners_held_out.json
 
 The graph, the features, the owners, the split and the set of labeled nodes are real. Only the labels are new, so it is
 known whether who is linked matters. An owner is fraudulent with a chance that depends on three planted signals:
@@ -24,6 +25,7 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -40,7 +42,8 @@ SIZES = (1, 2, 10, 100, 1000)  # size classes of owners, by labeled nodes: 1, 2 
 LARGE = 100
 COLUMNS = 5
 RESAMPLES = 200
-PLANTS, WORKERS = 40, 3
+PLANTS = 40
+WORKERS, THREADS = int(os.environ.get("WORKERS", 3)), int(os.environ.get("THREADS", 4))  # processes, and threads of each
 DRAWS, FIRST_FRESH = 10, 100
 GAINS = {"who is linked": ("real", "rewired"), "who is linked, between owners": ("real, between owners", "rewired, between owners")}
 
@@ -292,9 +295,11 @@ def summary(records: list[dict]) -> dict:
     return out
 
 
-def _start(graph: str, source: str) -> None:
+def _start(graph: str, source: str, mode: str = "one") -> None:
     global T
     T = next(iter(GRAPHS[graph](source).values()))  # the first task is the one to quote
+    if mode == "held_out":
+        T.in_time = None
 
 
 def _job(seed: int) -> list[dict]:
@@ -306,20 +311,21 @@ def _job_ten(seed: int) -> list[dict]:
 
 
 def main(graph: str, source: str, plants: str = str(PLANTS), mode: str = "one") -> None:
-    os.environ["OMP_NUM_THREADS"] = str(max((os.cpu_count() or WORKERS) // WORKERS, 1))
-    job, seeds = (_job, range(int(plants))) if mode == "one" else (_job_ten, range(FIRST_FRESH, FIRST_FRESH + int(plants)))
+    os.environ["OMP_NUM_THREADS"] = str(THREADS)
+    job, seeds = (_job, range(int(plants))) if mode != "ten" else (_job_ten, range(FIRST_FRESH, FIRST_FRESH + int(plants)))
     records = []
-    with ProcessPoolExecutor(WORKERS, initializer=_start, initargs=(graph, source)) as pool:
+    # new processes, not copies of this one: copies would not see the number of threads set above
+    with ProcessPoolExecutor(WORKERS, get_context("spawn"), initializer=_start, initargs=(graph, source, mode)) as pool:
         for i, r in enumerate(pool.map(job, seeds)):
             records += r
             print(f"plant {i + 1} of {plants}", file=sys.stderr, flush=True)
-    if mode == "one":
+    if mode != "ten":
         short = summary(records)
     else:
         first = json.loads((Path("results/planted") / f"{graph}.json").read_text())["summary"]["nothing in the links"]["gain"]
         short = summary_ten(records, {c: {m: g["gain"][2] for m, g in by.items()} for c, by in first.items()})
     res = {"summary": short, "records": records}
-    out = Path("results/planted") / (f"{graph}.json" if mode == "one" else f"{graph}_ten_draws.json")
+    out = Path("results/planted") / {"one": f"{graph}.json", "ten": f"{graph}_ten_draws.json", "held_out": f"{graph}_owners_held_out.json"}[mode]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, allow_nan=False) + "\n")
     print(json.dumps(res["summary"], indent=1))
