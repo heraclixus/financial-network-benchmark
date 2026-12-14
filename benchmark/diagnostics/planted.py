@@ -194,7 +194,7 @@ def one(t: Task, seed: int, settings: dict[str, Setting] = SETTINGS) -> list[dic
     np.maximum.at(real, owner, t.y[rows])
     size, late = np.bincount(owner), np.zeros(n, int)
     np.maximum.at(late, owner, test.astype(int))
-    stratum = np.searchsorted(SIZES, size, side="right") * 2 + late
+    stratum = np.searchsorted(SIZES, size, side="right") * 2 + late if t.size_classes else late
     large = size >= LARGE
     v = signals(t, rows, owner, rng)
     given = inputs(t, rows, np.random.default_rng([seed, 1]), {})
@@ -206,7 +206,7 @@ def one(t: Task, seed: int, settings: dict[str, Setting] = SETTINGS) -> list[dic
     pairs = pairs[:, (pairs >= 0).all(axis=0) & (pairs[0] != pairs[1])]
     out = []
     for name, s in settings.items():
-        if s.large_apart and not large.any():
+        if (s.large_apart and not (large.any() and t.size_classes)) or (s.copied and not pairs.size):  # nothing to set apart, or no two labeled nodes linked
             continue
         fraud, label = (o[owner] for o in plant(s, v, stratum, large, real, pairs, rng))
         known = OWN * v.own + NUMBER * v.number
@@ -240,7 +240,7 @@ def ten(t: Task, seed: int, settings: dict[str, Setting], draws: int = DRAWS) ->
     of[rows] = owner
     pairs = of[t.links]
     pairs = pairs[:, (pairs >= 0).all(axis=0) & (pairs[0] != pairs[1])]
-    made = {name: plant(s, v, np.searchsorted(SIZES, size, side="right") * 2 + late, size >= LARGE, real, pairs, rng)[1][owner] for name, s in settings.items()}
+    made = {name: plant(s, v, np.searchsorted(SIZES, size, side="right") * 2 + late if t.size_classes else late, size >= LARGE, real, pairs, rng)[1][owner] for name, s in settings.items()}
     each, sums, fixed = {name: [] for name in settings}, {name: {} for name in settings}, {}
     for d in range(draws):
         train, test = split_of(t, rows, owner, 1000 * seed + d)

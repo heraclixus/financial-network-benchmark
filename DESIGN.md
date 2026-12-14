@@ -378,7 +378,7 @@ What the pilot suggests the paper can show with these:
   0.16, 0.04, 0.14 and 0.06. The loan graph is at 0.007, the two company graphs at 0.003 or less. On the payment graphs a
   fraud neighbor is still strong evidence (+1.9 to +3.0 nats), but few nodes have one. For T-Finance leaving accounts out is a
   choice, not a correction: the inactive ones may be a real group that pays each other.
-- **Neighbors' features help where their labels say little.** Who is linked helps on three of the four payment graphs and on the
+- **Neighbors' features help where their labels say little.** Who is linked helps on four of the five payment graphs and on the
   loan graph, not on Elliptic or the two company graphs (6.3, 6.4). The wallet graph has the lowest label informativeness of the payment
   graphs and by far the largest gain, so item 1 does not predict it.
 - One fraud label on a neighbor carries 4 to 48 times the evidence of one normal label on the payment and loan
@@ -514,7 +514,7 @@ test finds links that matter and finds nothing where links are random (`tests/te
 
 **Read with 6.4.** On planted fraud in the wallet graph this test claims gains that are not there, because its intervals are too narrow. On the wallet
 graph the gain per owner is far beyond the largest false one. Bold below means "above zero in every draw", which planted fraud shows to be too
-lenient. A gain is claimed only beyond the limit of 6.4: that holds for the wallets, Bitcoin-M, T-Finance and DGraph-Fin, **not for Elliptic**.
+lenient. A gain is claimed only beyond the limit of 6.4: that holds for the wallets, Bitcoin-M, the frozen USDT wallets, T-Finance and DGraph-Fin, **not for Elliptic**.
 
 AUPRC, median of the draws. Gain: real minus rewired, with the lowest and highest draw. Where nodes have owners, every owner
 counts once, because a few owners with hundreds of nodes otherwise make the result.
@@ -524,6 +524,8 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 | Elliptic++ wallets, payer label, as-of | time order | 0.404 | 0.442 | 0.718 | 0.443 | **+0.264** (+0.240 to +0.334) |
 | | owners held out | 0.915 | 0.931 | 0.953 | 0.927 | **+0.028** (+0.019 to +0.035) |
 | Bitcoin-M | wallets held out | 0.574 | 0.578 | 0.672 | 0.569 | **+0.109** (+0.087 to +0.126) |
+| Frozen USDT wallets | time order | 0.251 | 0.245 | 0.309 | 0.215 | **+0.094** (+0.059 to +0.117) |
+| | groups held out | 0.237 | 0.240 | 0.330 | 0.213 | **+0.121** (+0.088 to +0.144) |
 | T-Finance, `x1` above 38 | random | 0.230 | 0.512 | 0.612 | 0.488 | **+0.095** (+0.054 to +0.190) |
 | T-Finance, all accounts | random | 0.828 | 0.890 | 0.907 | 0.886 | **+0.018** (+0.012 to +0.026) |
 | Elliptic, local features | time order | 0.818 | 0.819 | 0.829 | 0.817 | **+0.012** (+0.008 to +0.017) |
@@ -532,7 +534,7 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 | FiGraph | companies held out | 0.184 | 0.184 | 0.173 | 0.176 | +0.001 (-0.025 to +0.017) |
 | | time order | 0.313 | 0.311 | 0.284 | 0.262 | +0.020 (-0.017 to +0.039) |
 
-- **Who is linked helps on the wallets, Bitcoin-M, T-Finance and the loan graph.** Elliptic does not pass the limit of 6.4.
+- **Who is linked helps on the wallets, Bitcoin-M, the frozen USDT wallets, T-Finance and the loan graph.** Elliptic does not pass the limit of 6.4.
 - **It is not an owner compared with itself.** Without links inside one owner the gain is +0.299 and +0.027 on the wallets,
   +0.093 on Bitcoin-M and +0.010 on Elliptic.
 - **On the wallet graph the links are worth most in time order, and the gain survives without the future** (next table).
@@ -667,6 +669,8 @@ that make the gains vary. The price is power: a strong planted signal is found i
 | Elliptic++ wallets, as-of | time order | +0.264 | +0.035 | **yes** | 18 of 40 |
 | | owners held out | +0.028 | +0.019 | **yes** | 27 of 40 |
 | Bitcoin-M | wallets held out | +0.109 | +0.007 | **yes** | 27 of 40 |
+| Frozen USDT wallets | time order | +0.094 | +0.031 | **yes** | 26 of 40 |
+| | groups held out | +0.121 | +0.041 | **yes** | 17 of 40 |
 | T-Finance, `x1` above 38 | random | +0.095 | +0.012 | **yes** | 37 of 40 |
 | T-Finance, all accounts | random | +0.018 | +0.012 | **yes** | 37 of 40 |
 | Elliptic, local features | time order | +0.012 | +0.019 | **no** | 39 of 40 |
@@ -911,7 +915,26 @@ freezes had happened: 8,787 to train (765 frozen), 2,752 to test (198 frozen, 10
 because their group was seen before. The medians of count, amount, balance and age equal those of the audit, which computes them by another route.
 
 A first look, not a result: boosted trees on a wallet's own features reach AUROC 0.87 and AUPRC 0.35 in time order, at 7.2% frozen. Best single feature:
-balance, 0.78. Whether links add to it will be judged by rule (c) of 6.4, with its own limit.
+balance, 0.78.
+
+**Links test, fixed before its run.** As in 6.3, with every group of frozen wallets counted once and time order as the headline. Rewiring gives a labeled
+wallet the payers and payees of other labeled wallets seen in the same 30 days, so the number of links, the direction and the time stay. A gain is claimed by rule (c)
+of 6.4: the median of ten draws beyond the largest gain in 40 plants with nothing in the links, on the same split. Owner sizes are not kept in these plants,
+because only frozen wallets have groups. The copied label cannot be planted here: no two labeled wallets are linked in the file.
+
+**Result** (2026-12-14, `results/edge_control/usdt_freezes.json`, `results/planted/usdt_freezes*.json`). AUPRC, every group once:
+
+| Split | Features | + number of links | + neighbors' features | same, rewired | Gain from who is linked | Limit |
+|---|---|---|---|---|---|---|
+| time order | 0.251 | 0.245 | 0.309 | 0.215 | **+0.094** (+0.059 to +0.117) | +0.031 |
+| groups held out | 0.237 | 0.240 | 0.330 | 0.213 | **+0.121** (+0.088 to +0.144) | +0.041 |
+
+- **The gain is claimed**: every draw, not only the median, is beyond the limit, on both splits and with both ways of counting.
+- **It rests on few cases.** The test period has 109 groups of frozen wallets. When they are resampled the gain in time order runs from -0.009 to +0.122, so a
+  different set of cases could show much less. On this graph that interval gave no false claim in 40 plants, so it deserves to be taken seriously.
+- Part of the gain is the rewired model doing worse than no neighbors at all (0.215 against 0.245). Against the number of links alone, neighbors
+  add +0.064 (resampled: -0.007 to +0.125).
+- The number of links adds nothing. Normal wallets were matched on the number of transfers, so this is by design.
 
 Limits: freezes before May 2024 are missing from the
 list, so some old frozen addresses count as normal; 47 were unfrozen later; Ethereum only, while most freezes are on Tron; normal is not clean.

@@ -7,6 +7,7 @@
     t_finance, fdcompcn          files of benchmark/datasets/convert_dgl.py
     dgraph_fin                   dgraphfin.npz
     figraph                      no argument; benchmark/datasets/figraph.py
+    usdt_freezes                 file of benchmark/datasets/usdt_freezes.py
 
 Every model is the same boosted trees. They differ in what they get:
 - features: the node's own features;
@@ -52,6 +53,7 @@ class Task:
     owner: np.ndarray | None = None
     in_time: list[tuple[np.ndarray, np.ndarray]] | None = None  # train and test masks; several if the test moves by year
     draws: int = 10
+    size_classes: bool = True  # for planted.py: draw as many fraudulent owners in every size class as there really are
 
 
 def rewire_links(links: np.ndarray, directed: bool, stratum: np.ndarray | None, rng: np.random.Generator) -> np.ndarray:
@@ -304,7 +306,30 @@ def figraph() -> dict[str, Task]:
     return {"published label": Task(x, g.y.astype(np.int64), np.array(links).T, directed=False, stratum=np.array(year_of), owner=g.group.astype(np.int64), in_time=in_time)}
 
 
-GRAPHS = {f.__name__: f for f in (elliptic, elliptic_wallets, elliptic_wallets_as_of, bitcoin_m, t_finance, fdcompcn, dgraph_fin, figraph)}
+def freezes_task(g) -> Task:
+    """Links are exchanged within a month and a kind: a frozen wallet's payer for the payer of another labeled wallet seen that month.
+
+    Owners are the groups of frozen wallets. Every wallet around a labeled one is its own owner.
+    """
+    from benchmark.datasets.usdt_freezes import DAY, time_order
+
+    k, n = len(g.label_time), len(g.y)
+    a, b = g.edge_index.astype(np.int64)
+    kind = (a < k) * 2 + (b < k)
+    fill = lambda m: np.r_[m, np.zeros(n - k, bool)]
+    train, test, _ = time_order(g)
+    return Task(g.x, g.y.astype(np.int64), np.stack([a, b]), directed=True, stratum=g.node_time[a] // (30 * DAY) * 4 + kind,
+                owner=np.r_[g.group.astype(np.int64), g.group.max() + 1 + np.arange(n - k)], in_time=[(fill(train), fill(test))],
+                size_classes=False)  # only frozen wallets have groups, so the size of a group would give the label away
+
+
+def usdt_freezes(path: str) -> dict[str, Task]:
+    from benchmark.datasets.usdt_freezes import load
+
+    return {"frozen by Tether": freezes_task(load(path))}
+
+
+GRAPHS = {f.__name__: f for f in (elliptic, elliptic_wallets, elliptic_wallets_as_of, bitcoin_m, t_finance, fdcompcn, dgraph_fin, figraph, usdt_freezes)}
 
 
 def main(graph: str, *source: str) -> None:

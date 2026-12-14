@@ -1,0 +1,6166 @@
+{
+ "summary": {
+  "nothing in the links": {
+   "plants": 40,
+   "planted gain": {
+    "every node once": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "every owner once": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": {
+      "gain": [
+       -0.0014055174238133995,
+       -0.03314344513024503,
+       0.04034829468569562
+      ],
+      "claimed": 2
+     },
+     "every owner once": {
+      "gain": [
+       -0.0003926766281653962,
+       -0.034755240877671886,
+       0.04065183907891501
+      ],
+      "claimed": 2
+     }
+    }
+   }
+  },
+  "weak": {
+   "plants": 40,
+   "planted gain": {
+    "every node once": [
+     0.0378379088441872,
+     -0.08946528093393036,
+     0.09861238089424196
+    ],
+    "every owner once": [
+     0.027911544045023717,
+     -0.0037017241962818137,
+     0.06277271766725123
+    ]
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": {
+      "gain": [
+       0.005104856028609536,
+       -0.026592334872549306,
+       0.06241980740175912
+      ],
+      "claimed": 4
+     },
+     "every owner once": {
+      "gain": [
+       0.00727459752113864,
+       -0.023550337960111772,
+       0.05942799699667822
+      ],
+      "claimed": 7
+     }
+    }
+   }
+  },
+  "strong": {
+   "plants": 40,
+   "planted gain": {
+    "every node once": [
+     0.10494972950433637,
+     -0.24002446379373388,
+     0.4045229524205339
+    ],
+    "every owner once": [
+     0.09648561159343269,
+     0.05738754476169505,
+     0.18928530733915488
+    ]
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": {
+      "gain": [
+       0.0377367466965274,
+       -0.043721725117719545,
+       0.10440042890501146
+      ],
+      "claimed": 18
+     },
+     "every owner once": {
+      "gain": [
+       0.036205849436361875,
+       -0.001937315691965008,
+       0.10182767260833797
+      ],
+      "claimed": 21
+     }
+    }
+   }
+  },
+  "strong, 30% of fraud missed": {
+   "plants": 40,
+   "planted gain": {
+    "every node once": [
+     0.10363933852826447,
+     -0.3881650402887941,
+     0.21819218770729293
+    ],
+    "every owner once": [
+     0.10615515572229464,
+     0.04054752429085411,
+     0.1714185049585641
+    ]
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": {
+      "gain": [
+       0.02356602402466308,
+       -0.025385596729154636,
+       0.0807730060377226
+      ],
+      "claimed": 14
+     },
+     "every owner once": {
+      "gain": [
+       0.025845800307837834,
+       -0.016991192484598308,
+       0.06659684028155304
+      ],
+      "claimed": 15
+     }
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": {
+      "gain": [
+       0.03298101898514042,
+       -0.015244148843102073,
+       0.08918424771791789
+      ],
+      "claimed": 23
+     },
+     "every owner once": {
+      "gain": [
+       0.04066869799904531,
+       -0.013904588929948392,
+       0.09073397811448168
+      ],
+      "claimed": 28
+     }
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "setting": "nothing in the links",
+   "seed": 0,
+   "labeled_fraud_test": 139,
+   "fraud_owners_test": 133,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08275933289460172,
+     "every owner once": 0.08393602253531877
+    },
+    "rewired": {
+     "every node once": 0.11590277802484675,
+     "every owner once": 0.11869126341299066
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.03314344513024503,
+      -0.06913118211114261,
+      -0.006863392235426906
+     ],
+     "every owner once": [
+      -0.034755240877671886,
+      -0.07850188838829471,
+      -0.007632837126632882
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 0,
+   "labeled_fraud_test": 139,
+   "fraud_owners_test": 128,
+   "planted gain": {
+    "every node once": 0.005486971315421779,
+    "every owner once": 0.014300612751205422
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07523822096791873,
+     "every owner once": 0.07151619819601615
+    },
+    "rewired": {
+     "every node once": 0.07495363637934421,
+     "every owner once": 0.07424306244553423
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.00028458458857451296,
+      -0.03180871993154142,
+      0.026979348599462737
+     ],
+     "every owner once": [
+      -0.0027268642495180823,
+      -0.03610805040508344,
+      0.026009552559382792
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 0,
+   "labeled_fraud_test": 181,
+   "fraud_owners_test": 133,
+   "planted gain": {
+    "every node once": 0.23534306973279925,
+    "every owner once": 0.12757337328542598
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.18758542418764437,
+     "every owner once": 0.12693762334252057
+    },
+    "rewired": {
+     "every node once": 0.13484598685499,
+     "every owner once": 0.09321419725257518
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.052739437332654376,
+      0.002086703754554806,
+      0.10341414124161255
+     ],
+     "every owner once": [
+      0.033723426089945385,
+      0.003119842247043568,
+      0.07859404416409453
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 0,
+   "labeled_fraud_test": 131,
+   "fraud_owners_test": 108,
+   "planted gain": {
+    "every node once": 0.1622539111573451,
+    "every owner once": 0.13536925771777358
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.13903682841762863,
+     "every owner once": 0.14543807112868076
+    },
+    "rewired": {
+     "every node once": 0.12079619794726315,
+     "every owner once": 0.11055277661201177
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.018240630470365476,
+      -0.031580689809592284,
+      0.06454882154833913
+     ],
+     "every owner once": [
+      0.034885294516668997,
+      -0.017367402822794992,
+      0.08610009178822953
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.03156032859127764,
+      -0.014560768560002598,
+      0.07919357521586787
+     ],
+     "every owner once": [
+      0.049346610776984934,
+      0.0006873240429433691,
+      0.09729968944028465
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 1,
+   "labeled_fraud_test": 167,
+   "fraud_owners_test": 158,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11056780305412975,
+     "every owner once": 0.11535660226325767
+    },
+    "rewired": {
+     "every node once": 0.10835731711956091,
+     "every owner once": 0.11189111132779306
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.002210485934568837,
+      -0.021401900156040935,
+      0.02987855178333184
+     ],
+     "every owner once": [
+      0.00346549093546461,
+      -0.022105518667207575,
+      0.03370278019737132
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 1,
+   "labeled_fraud_test": 155,
+   "fraud_owners_test": 151,
+   "planted gain": {
+    "every node once": 0.013443235302795536,
+    "every owner once": 0.03494379152195429
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09942685497790943,
+     "every owner once": 0.10243076121561819
+    },
+    "rewired": {
+     "every node once": 0.10179204034863466,
+     "every owner once": 0.10200210978102768
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.002365185370725234,
+      -0.036316084103934373,
+      0.029757166065677246
+     ],
+     "every owner once": [
+      0.0004286514345905046,
+      -0.03270137577281599,
+      0.029839835702270945
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 1,
+   "labeled_fraud_test": 189,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.2799603496273283,
+    "every owner once": 0.17484357302756143
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.17669591716826544,
+     "every owner once": 0.16618032398423707
+    },
+    "rewired": {
+     "every node once": 0.14974749734684786,
+     "every owner once": 0.13345322944359192
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.026948419821417574,
+      0.0028287195061266427,
+      0.06788661284948871
+     ],
+     "every owner once": [
+      0.03272709454064515,
+      0.0017491864957551297,
+      0.07995603659998453
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 1,
+   "labeled_fraud_test": 111,
+   "fraud_owners_test": 109,
+   "planted gain": {
+    "every node once": 0.055019948644861136,
+    "every owner once": 0.07742507878235536
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09137535890559902,
+     "every owner once": 0.09624118104632678
+    },
+    "rewired": {
+     "every node once": 0.07682962100237321,
+     "every owner once": 0.07908788067079142
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.014545737903225803,
+      -0.012117593203297295,
+      0.04303168356250022
+     ],
+     "every owner once": [
+      0.017153300375535363,
+      -0.011167697803528574,
+      0.047127299663616395
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.022586480722105617,
+      -0.0031958270323284785,
+      0.050366765902551125
+     ],
+     "every owner once": [
+      0.026273159621896386,
+      0.0004042434708676955,
+      0.056439245889861926
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 2,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.05456881011057764,
+     "every owner once": 0.0582055760947139
+    },
+    "rewired": {
+     "every node once": 0.056016349415935175,
+     "every owner once": 0.05962403992184181
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0014475393053575356,
+      -0.01738881951514402,
+      0.01756126273666404
+     ],
+     "every owner once": [
+      -0.0014184638271279096,
+      -0.020165964393266105,
+      0.018236912531193826
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 2,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.03979916131625773,
+    "every owner once": 0.040874202586297495
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08447105128094558,
+     "every owner once": 0.08892589387724104
+    },
+    "rewired": {
+     "every node once": 0.0554432256383665,
+     "every owner once": 0.057935793983936223
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02902782564257908,
+      0.010095845717234724,
+      0.06098828245926959
+     ],
+     "every owner once": [
+      0.030990099893304812,
+      0.01148741730702386,
+      0.06302909760970926
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 2,
+   "labeled_fraud_test": 163,
+   "fraud_owners_test": 161,
+   "planted gain": {
+    "every node once": 0.10611686701444054,
+    "every owner once": 0.11000173709076702
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09020442185874596,
+     "every owner once": 0.09659724134666575
+    },
+    "rewired": {
+     "every node once": 0.055885772494304035,
+     "every owner once": 0.05875963607471842
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03431864936444192,
+      0.017462517329118268,
+      0.059000321833547725
+     ],
+     "every owner once": [
+      0.03783760527194733,
+      0.019272389632342467,
+      0.06588553275879644
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 2,
+   "labeled_fraud_test": 103,
+   "fraud_owners_test": 87,
+   "planted gain": {
+    "every node once": 0.13206560619789204,
+    "every owner once": 0.04054752429085411
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.05461192369375912,
+     "every owner once": 0.05546766534868697
+    },
+    "rewired": {
+     "every node once": 0.03271977439489274,
+     "every owner once": 0.03210898746260406
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.021892149298866383,
+      0.003516214919101791,
+      0.04757123877093791
+     ],
+     "every owner once": [
+      0.02335867788608291,
+      0.003125218302494109,
+      0.049651532501310734
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.022626605170541346,
+      0.0037683739418945773,
+      0.042924070082840125
+     ],
+     "every owner once": [
+      0.023126726453270074,
+      0.0028562703615099515,
+      0.04583605590447359
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 3,
+   "labeled_fraud_test": 140,
+   "fraud_owners_test": 138,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07450548328525472,
+     "every owner once": 0.07692007530745337
+    },
+    "rewired": {
+     "every node once": 0.08833212790658579,
+     "every owner once": 0.09277299981640562
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.013826644621331069,
+      -0.04386833787172547,
+      0.018592974780175874
+     ],
+     "every owner once": [
+      -0.015852924508952246,
+      -0.04783560226230505,
+      0.01627731538108342
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 3,
+   "labeled_fraud_test": 153,
+   "fraud_owners_test": 151,
+   "planted gain": {
+    "every node once": 0.038845922237008806,
+    "every owner once": 0.03265117198843284
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09647981057998148,
+     "every owner once": 0.10151869850306386
+    },
+    "rewired": {
+     "every node once": 0.090001338862408,
+     "every owner once": 0.09449206954193587
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.006478471717573472,
+      -0.015321631294024026,
+      0.034839701234994504
+     ],
+     "every owner once": [
+      0.00702662896112799,
+      -0.015380508257751838,
+      0.03823427549661014
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 3,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 123,
+   "planted gain": {
+    "every node once": 0.09949681528178007,
+    "every owner once": 0.08978140477048664
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09126764501692346,
+     "every owner once": 0.09481077068772353
+    },
+    "rewired": {
+     "every node once": 0.07682132387254129,
+     "every owner once": 0.08194426579025164
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.014446321144382171,
+      -0.013175762075938608,
+      0.050362102553000665
+     ],
+     "every owner once": [
+      0.01286650489747189,
+      -0.020506629359018168,
+      0.04772100131134533
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 3,
+   "labeled_fraud_test": 116,
+   "fraud_owners_test": 115,
+   "planted gain": {
+    "every node once": -0.14096890322738076,
+    "every owner once": 0.14048819113058414
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09218998553166119,
+     "every owner once": 0.09557937164068711
+    },
+    "rewired": {
+     "every node once": 0.06477941933426733,
+     "every owner once": 0.067273159294683
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.027410566197393862,
+      -0.0034997287377382127,
+      0.06599358985387702
+     ],
+     "every owner once": [
+      0.02830621234600411,
+      -0.003129991647149645,
+      0.06720844695338987
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.017311375790868083,
+      0.0022655823451346764,
+      0.05519940482994896
+     ],
+     "every owner once": [
+      0.0270646913869496,
+      -0.0043485836457274555,
+      0.06291782682656553
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 4,
+   "labeled_fraud_test": 128,
+   "fraud_owners_test": 127,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07948128532500827,
+     "every owner once": 0.08768707395680489
+    },
+    "rewired": {
+     "every node once": 0.07568396815671115,
+     "every owner once": 0.07630095324851592
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0037973171682971207,
+      -0.01611843579912134,
+      0.035510741427445196
+     ],
+     "every owner once": [
+      0.011386120708288969,
+      -0.011454363805804873,
+      0.03655104866399231
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 4,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 123,
+   "planted gain": {
+    "every node once": 0.027503534136222738,
+    "every owner once": 0.02647257035826185
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09356967958310865,
+     "every owner once": 0.09478698538003608
+    },
+    "rewired": {
+     "every node once": 0.08112730301985659,
+     "every owner once": 0.08093255070424818
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.012442376563252061,
+      -0.009002767496994447,
+      0.03846800555707126
+     ],
+     "every owner once": [
+      0.013854434675787897,
+      -0.008278276614053379,
+      0.04192102663241518
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 4,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 125,
+   "planted gain": {
+    "every node once": 0.0855217703530082,
+    "every owner once": 0.08244287439586381
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15302075812489657,
+     "every owner once": 0.15334580051319602
+    },
+    "rewired": {
+     "every node once": 0.12880152704822334,
+     "every owner once": 0.12918452244009054
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02421923107667323,
+      -0.0199363954267692,
+      0.07415385466236604
+     ],
+     "every owner once": [
+      0.024161278073105474,
+      -0.02006999547302882,
+      0.07414538377966318
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 4,
+   "labeled_fraud_test": 94,
+   "fraud_owners_test": 92,
+   "planted gain": {
+    "every node once": 0.07793407417132014,
+    "every owner once": 0.08772507576141048
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09237681710648693,
+     "every owner once": 0.09275050452595235
+    },
+    "rewired": {
+     "every node once": 0.06611207040930915,
+     "every owner once": 0.06281997134847145
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02626474669717778,
+      -0.01139158551114398,
+      0.05329091826762596
+     ],
+     "every owner once": [
+      0.0299305331774809,
+      0.0022338355747960766,
+      0.054086564134076996
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.08610407530715176,
+      0.040917513565521514,
+      0.13420789924018003
+     ],
+     "every owner once": [
+      0.09073397811448168,
+      0.04699367376992563,
+      0.13888544298809363
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 5,
+   "labeled_fraud_test": 389,
+   "fraud_owners_test": 163,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12458884562441476,
+     "every owner once": 0.09526152120911689
+    },
+    "rewired": {
+     "every node once": 0.10960043867688765,
+     "every owner once": 0.08110070695031797
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.014988406947527108,
+      -0.003489646431359186,
+      0.03736714335458132
+     ],
+     "every owner once": [
+      0.01416081425879892,
+      -0.010090326950756854,
+      0.040810615696018224
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 5,
+   "labeled_fraud_test": 161,
+   "fraud_owners_test": 155,
+   "planted gain": {
+    "every node once": 0.010936284704503738,
+    "every owner once": 0.026479025611813464
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07926747924424385,
+     "every owner once": 0.08907345457062227
+    },
+    "rewired": {
+     "every node once": 0.07649449813676136,
+     "every owner once": 0.08122241243098971
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.002772981107482489,
+      -0.017022347130882586,
+      0.029260000496620257
+     ],
+     "every owner once": [
+      0.007851042139632558,
+      -0.01366258771114494,
+      0.03747856039426849
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 5,
+   "labeled_fraud_test": 169,
+   "fraud_owners_test": 154,
+   "planted gain": {
+    "every node once": 0.06554922975452028,
+    "every owner once": 0.08613762232228284
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14348623337924873,
+     "every owner once": 0.15079763405748275
+    },
+    "rewired": {
+     "every node once": 0.08962196590907742,
+     "every owner once": 0.09027501639985461
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.05386426747017131,
+      0.014581420976975606,
+      0.10958506298794549
+     ],
+     "every owner once": [
+      0.06052261765762815,
+      0.025391787645970006,
+      0.11121618700776127
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 5,
+   "labeled_fraud_test": 101,
+   "fraud_owners_test": 94,
+   "planted gain": {
+    "every node once": 0.12696923493220375,
+    "every owner once": 0.15486364225963972
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07599413978433414,
+     "every owner once": 0.08480846533342608
+    },
+    "rewired": {
+     "every node once": 0.05320303332254422,
+     "every owner once": 0.05158674655654152
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.022791106461789924,
+      -0.008635605420747264,
+      0.053551074690771604
+     ],
+     "every owner once": [
+      0.03322171877688456,
+      -0.0003625663909981696,
+      0.066033650922164
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.049726914390164176,
+      0.019249731898781902,
+      0.09093732778744804
+     ],
+     "every owner once": [
+      0.06525713160070827,
+      0.03176317967765765,
+      0.10250007024611368
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 6,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 146,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08521841846057648,
+     "every owner once": 0.09114907181638171
+    },
+    "rewired": {
+     "every node once": 0.09718833263062054,
+     "every owner once": 0.10267420935454666
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.01196991417004406,
+      -0.03746593666142319,
+      0.006750712012844993
+     ],
+     "every owner once": [
+      -0.011525137538164948,
+      -0.036585525775695904,
+      0.009373266624167879
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 6,
+   "labeled_fraud_test": 403,
+   "fraud_owners_test": 171,
+   "planted gain": {
+    "every node once": -0.0009158639876815089,
+    "every owner once": 0.02444988155531777
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.18703249045425746,
+     "every owner once": 0.11914589447576958
+    },
+    "rewired": {
+     "every node once": 0.1494532387002304,
+     "every owner once": 0.09972209267839958
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03757925175402707,
+      -0.002619004896437969,
+      0.060862587942787885
+     ],
+     "every owner once": [
+      0.019423801797369994,
+      -0.007872854453981963,
+      0.04517677783062675
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 6,
+   "labeled_fraud_test": 159,
+   "fraud_owners_test": 151,
+   "planted gain": {
+    "every node once": 0.06627413415444881,
+    "every owner once": 0.07497549119303965
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12587188440461292,
+     "every owner once": 0.13272724550085807
+    },
+    "rewired": {
+     "every node once": 0.12633644596919258,
+     "every owner once": 0.13466456119282308
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.000464561564579663,
+      -0.048048233685236176,
+      0.03803401862997755
+     ],
+     "every owner once": [
+      -0.001937315691965008,
+      -0.046665825038169205,
+      0.03869455096456489
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 6,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 118,
+   "planted gain": {
+    "every node once": 0.13941557081816125,
+    "every owner once": 0.1575153902735888
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1161195502545974,
+     "every owner once": 0.1252214749578154
+    },
+    "rewired": {
+     "every node once": 0.08544773264537768,
+     "every owner once": 0.08988367262980058
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03067181760921972,
+      -0.0034697478448846987,
+      0.08018907337091585
+     ],
+     "every owner once": [
+      0.035337802328014825,
+      -0.003960982620640871,
+      0.08647576471257037
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.03236652181000048,
+      -0.0013416039122721476,
+      0.07399776628512698
+     ],
+     "every owner once": [
+      0.03886695113483925,
+      0.005945809623745023,
+      0.07947007385908181
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 7,
+   "labeled_fraud_test": 181,
+   "fraud_owners_test": 175,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11530477579713216,
+     "every owner once": 0.13091581787379244
+    },
+    "rewired": {
+     "every node once": 0.12089021769404909,
+     "every owner once": 0.1330148402489146
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.005585441896916926,
+      -0.02792927971525285,
+      0.023379568006649372
+     ],
+     "every owner once": [
+      -0.0020990223751221615,
+      -0.029419920871532054,
+      0.02889995283893609
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 7,
+   "labeled_fraud_test": 205,
+   "fraud_owners_test": 195,
+   "planted gain": {
+    "every node once": 0.05002909602213704,
+    "every owner once": 0.024260624272626208
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12402203026066799,
+     "every owner once": 0.12121497642048171
+    },
+    "rewired": {
+     "every node once": 0.10927017308525126,
+     "every owner once": 0.10642461192661498
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.01475185717541673,
+      -0.01333728939019531,
+      0.04444834833681421
+     ],
+     "every owner once": [
+      0.014790364493866726,
+      -0.00805195107429332,
+      0.03967491117727723
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 7,
+   "labeled_fraud_test": 175,
+   "fraud_owners_test": 169,
+   "planted gain": {
+    "every node once": 0.10140428908980408,
+    "every owner once": 0.07489127064076558
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12272957063864451,
+     "every owner once": 0.12482763225486579
+    },
+    "rewired": {
+     "every node once": 0.10927466534568331,
+     "every owner once": 0.11224558097924955
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0134549052929612,
+      -0.023554627268942863,
+      0.04659715721854653
+     ],
+     "every owner once": [
+      0.012582051275616235,
+      -0.025195371006449953,
+      0.04757851231042056
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 7,
+   "labeled_fraud_test": 133,
+   "fraud_owners_test": 112,
+   "planted gain": {
+    "every node once": 0.0639892889825959,
+    "every owner once": 0.0982442263360371
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08611064633774002,
+     "every owner once": 0.08791866316414855
+    },
+    "rewired": {
+     "every node once": 0.07370171132408751,
+     "every owner once": 0.0697707174039288
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.012408935013652506,
+      -0.015152252544313558,
+      0.04359991610071674
+     ],
+     "every owner once": [
+      0.018147945760219747,
+      -0.016544630311424113,
+      0.05067457433223414
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.04088023470722889,
+      0.0108073749118786,
+      0.07541645837215959
+     ],
+     "every owner once": [
+      0.04889031448169366,
+      0.0161431491596054,
+      0.08944743924620696
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 8,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 138,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.10426168635717688,
+     "every owner once": 0.11807860217745622
+    },
+    "rewired": {
+     "every node once": 0.1254992881768736,
+     "every owner once": 0.1406672851143503
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.021237601819696736,
+      -0.058580404618039664,
+      0.01749935388674697
+     ],
+     "every owner once": [
+      -0.02258868293689409,
+      -0.06383676492343092,
+      0.020820554621903235
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 8,
+   "labeled_fraud_test": 161,
+   "fraud_owners_test": 158,
+   "planted gain": {
+    "every node once": 0.055109300301206254,
+    "every owner once": 0.041331187469656
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16914149294478414,
+     "every owner once": 0.1832476692530269
+    },
+    "rewired": {
+     "every node once": 0.16137285121222875,
+     "every owner once": 0.17363334029746216
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.007768641732555398,
+      -0.03624518328348516,
+      0.050596467114679924
+     ],
+     "every owner once": [
+      0.009614328955564744,
+      -0.03569203161031462,
+      0.051619228229718477
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 8,
+   "labeled_fraud_test": 148,
+   "fraud_owners_test": 148,
+   "planted gain": {
+    "every node once": 0.17486517905336182,
+    "every owner once": 0.168967215901994
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.22215069231489265,
+     "every owner once": 0.2286562507262139
+    },
+    "rewired": {
+     "every node once": 0.11775026340988119,
+     "every owner once": 0.12682857811787593
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.10440042890501146,
+      0.06295149228643289,
+      0.14692117137365845
+     ],
+     "every owner once": [
+      0.10182767260833797,
+      0.060978457481722974,
+      0.14439686248684222
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 8,
+   "labeled_fraud_test": 96,
+   "fraud_owners_test": 96,
+   "planted gain": {
+    "every node once": 0.13598980401589061,
+    "every owner once": 0.12920210558693368
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16672901346352645,
+     "every owner once": 0.1702332590135882
+    },
+    "rewired": {
+     "every node once": 0.10006237534564122,
+     "every owner once": 0.10801547207981738
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.06666663811788523,
+      0.013713856435201736,
+      0.13592322731564338
+     ],
+     "every owner once": [
+      0.062217786933770836,
+      0.011411005032165938,
+      0.13055740780956207
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.0635843779093824,
+      0.013675626281863376,
+      0.1258699590846813
+     ],
+     "every owner once": [
+      0.05760172451467274,
+      0.010085589993298259,
+      0.1188903128780337
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 9,
+   "labeled_fraud_test": 117,
+   "fraud_owners_test": 114,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12745799031166777,
+     "every owner once": 0.12863183666577097
+    },
+    "rewired": {
+     "every node once": 0.1348767812440541,
+     "every owner once": 0.13614262195922644
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.007418790932386343,
+      -0.040073758159554836,
+      0.036049354606206084
+     ],
+     "every owner once": [
+      -0.007510785293455474,
+      -0.04031625531013717,
+      0.03803825517254834
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 9,
+   "labeled_fraud_test": 133,
+   "fraud_owners_test": 125,
+   "planted gain": {
+    "every node once": 0.03195631579703104,
+    "every owner once": 0.032510139139317606
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.13979729276786174,
+     "every owner once": 0.14086490604700636
+    },
+    "rewired": {
+     "every node once": 0.13883345853950393,
+     "every owner once": 0.14075542624827345
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0009638342283578016,
+      -0.03500909427558547,
+      0.040214792203710714
+     ],
+     "every owner once": [
+      0.0001094797987329088,
+      -0.04021959103332024,
+      0.04026458599833727
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 9,
+   "labeled_fraud_test": 152,
+   "fraud_owners_test": 142,
+   "planted gain": {
+    "every node once": 0.07577120074261329,
+    "every owner once": 0.07374126847774037
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1680169551696366,
+     "every owner once": 0.17183998361786246
+    },
+    "rewired": {
+     "every node once": 0.13230432496826794,
+     "every owner once": 0.14099524331835311
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03571263020136867,
+      -0.0013900316930394872,
+      0.06863646791292394
+     ],
+     "every owner once": [
+      0.030844740299509343,
+      -0.012097487813742447,
+      0.06605293150514445
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 9,
+   "labeled_fraud_test": 105,
+   "fraud_owners_test": 101,
+   "planted gain": {
+    "every node once": 0.12461176044937627,
+    "every owner once": 0.13057490990984547
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1936230008701272,
+     "every owner once": 0.19538821769645615
+    },
+    "rewired": {
+     "every node once": 0.13272262957751604,
+     "every owner once": 0.13538620676884824
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.060900371292611166,
+      0.013441585265160183,
+      0.11387652127821396
+     ],
+     "every owner once": [
+      0.0600020109276079,
+      0.012790458693040336,
+      0.10579065888211339
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.059105221071201086,
+      0.018361626596304723,
+      0.10457401231130047
+     ],
+     "every owner once": [
+      0.05833210256538118,
+      0.016642065411641944,
+      0.10073065811497114
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 10,
+   "labeled_fraud_test": 137,
+   "fraud_owners_test": 128,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08582608573926723,
+     "every owner once": 0.07739021224007478
+    },
+    "rewired": {
+     "every node once": 0.07512865888810118,
+     "every owner once": 0.07370722384539845
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.01069742685116605,
+      -0.016364160913507238,
+      0.04043701793749445
+     ],
+     "every owner once": [
+      0.0036829883946763314,
+      -0.022019043938524923,
+      0.02769356467133688
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 10,
+   "labeled_fraud_test": 133,
+   "fraud_owners_test": 130,
+   "planted gain": {
+    "every node once": 0.019706629187668745,
+    "every owner once": 0.022569850556045726
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.06750352608185523,
+     "every owner once": 0.06835327563066844
+    },
+    "rewired": {
+     "every node once": 0.07269748098165017,
+     "every owner once": 0.07317500396858277
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0051939548997949475,
+      -0.03443462545871361,
+      0.015252304756408333
+     ],
+     "every owner once": [
+      -0.004821728337914333,
+      -0.034898834715862526,
+      0.015998162345540468
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 10,
+   "labeled_fraud_test": 150,
+   "fraud_owners_test": 149,
+   "planted gain": {
+    "every node once": 0.07973175695231385,
+    "every owner once": 0.08811031225954047
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14149651541117095,
+     "every owner once": 0.14268659470113434
+    },
+    "rewired": {
+     "every node once": 0.10018186211718656,
+     "every owner once": 0.10230599256104947
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.041314653293984385,
+      -0.002035681342142758,
+      0.08815908945587647
+     ],
+     "every owner once": [
+      0.040380602140084876,
+      -0.0026436763341587725,
+      0.08772453855959621
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 10,
+   "labeled_fraud_test": 92,
+   "fraud_owners_test": 92,
+   "planted gain": {
+    "every node once": 0.12125868439983031,
+    "every owner once": 0.12867788469397468
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0859874032551039,
+     "every owner once": 0.08722180507372136
+    },
+    "rewired": {
+     "every node once": 0.07632321639276786,
+     "every owner once": 0.07794803703965154
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.009664186862336041,
+      -0.028030400917139014,
+      0.04044388251893412
+     ],
+     "every owner once": [
+      0.009273768034069818,
+      -0.028747864504320646,
+      0.04028710969523574
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.030744569593012652,
+      0.0009340823733298906,
+      0.06922727130741971
+     ],
+     "every owner once": [
+      0.030459310275135473,
+      0.00046675817968834293,
+      0.06859354465723416
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 11,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 152,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08704319891240665,
+     "every owner once": 0.08996943800221863
+    },
+    "rewired": {
+     "every node once": 0.0791593790128844,
+     "every owner once": 0.08169045224558
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.007883819899522249,
+      -0.009999613726337859,
+      0.023410782565305772
+     ],
+     "every owner once": [
+      0.00827898575663863,
+      -0.010020207367152393,
+      0.025196722312245578
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 11,
+   "labeled_fraud_test": 166,
+   "fraud_owners_test": 166,
+   "planted gain": {
+    "every node once": 0.039093053529048405,
+    "every owner once": 0.06277271766725123
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1136421203258025,
+     "every owner once": 0.12961256680777267
+    },
+    "rewired": {
+     "every node once": 0.09239600335303828,
+     "every owner once": 0.09955485213812891
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.021246116972764212,
+      -0.004796679959243194,
+      0.06261577567855232
+     ],
+     "every owner once": [
+      0.030057714669643756,
+      0.0035366094454107417,
+      0.06293657287798894
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 11,
+   "labeled_fraud_test": 370,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.2941427071657667,
+    "every owner once": 0.16172809194426535
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.17630466600836397,
+     "every owner once": 0.18517389026732942
+    },
+    "rewired": {
+     "every node once": 0.13085479222265664,
+     "every owner once": 0.09964697095933935
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.045449873785707334,
+      0.028191416633551028,
+      0.12817357596131462
+     ],
+     "every owner once": [
+      0.08552691930799007,
+      0.044360677103851415,
+      0.13569463704472895
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 11,
+   "labeled_fraud_test": 101,
+   "fraud_owners_test": 99,
+   "planted gain": {
+    "every node once": 0.09752220051243632,
+    "every owner once": 0.11208533567525306
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1027530839388424,
+     "every owner once": 0.11262361844029808
+    },
+    "rewired": {
+     "every node once": 0.06302508289486008,
+     "every owner once": 0.0646505747874673
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03972800104398232,
+      0.0058682951487136455,
+      0.07629061038488218
+     ],
+     "every owner once": [
+      0.04797304365283078,
+      0.014398856007727142,
+      0.0842928800507855
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.04920516871521173,
+      0.01675367258502024,
+      0.08779851730590271
+     ],
+     "every owner once": [
+      0.05938997652348674,
+      0.02481907512075419,
+      0.09748403591663049
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 12,
+   "labeled_fraud_test": 140,
+   "fraud_owners_test": 136,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16212126087359954,
+     "every owner once": 0.14972335292388242
+    },
+    "rewired": {
+     "every node once": 0.14454734835721403,
+     "every owner once": 0.1472272297260955
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017573912516385515,
+      -0.026883463402177583,
+      0.06624445525828077
+     ],
+     "every owner once": [
+      0.0024961231977869147,
+      -0.03669438956909337,
+      0.04727656584296304
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 12,
+   "labeled_fraud_test": 145,
+   "fraud_owners_test": 139,
+   "planted gain": {
+    "every node once": 0.01655203212770967,
+    "every owner once": 0.022826861653601788
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.18979445927091487,
+     "every owner once": 0.1837440865569991
+    },
+    "rewired": {
+     "every node once": 0.17083167681240471,
+     "every owner once": 0.1638578121932817
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.018962782458510158,
+      -0.019700477987657238,
+      0.05402642784850598
+     ],
+     "every owner once": [
+      0.0198862743637174,
+      -0.01329375332922417,
+      0.05623020306296464
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 12,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 111,
+   "planted gain": {
+    "every node once": 0.15632090586619743,
+    "every owner once": 0.1460508707227647
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.23895528924091186,
+     "every owner once": 0.24775092128867457
+    },
+    "rewired": {
+     "every node once": 0.18613577950352053,
+     "every owner once": 0.2033927638651743
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.05281950973739133,
+      -0.008151980013409728,
+      0.11239083610989327
+     ],
+     "every owner once": [
+      0.04435815742350027,
+      -0.020328868799052,
+      0.10821371176507039
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 12,
+   "labeled_fraud_test": 98,
+   "fraud_owners_test": 82,
+   "planted gain": {
+    "every node once": 0.10422306742229309,
+    "every owner once": 0.09157526784598816
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.10489635688580713,
+     "every owner once": 0.08869219282670923
+    },
+    "rewired": {
+     "every node once": 0.11453778432143975,
+     "every owner once": 0.10568338531130754
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.009641427435632621,
+      -0.04698539035232707,
+      0.018300961756306525
+     ],
+     "every owner once": [
+      -0.016991192484598308,
+      -0.05005993728998487,
+      0.005100850804925614
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      -0.006459481120889621,
+      -0.04898273168546024,
+      0.031524254786375036
+     ],
+     "every owner once": [
+      -0.013904588929948392,
+      -0.051220150471094524,
+      0.01881383507968728
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 13,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 146,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15065184693268627,
+     "every owner once": 0.15241394554094487
+    },
+    "rewired": {
+     "every node once": 0.11030355224699065,
+     "every owner once": 0.11176210646202986
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04034829468569562,
+      0.008463467326020411,
+      0.07916566413317197
+     ],
+     "every owner once": [
+      0.04065183907891501,
+      0.008937129408064997,
+      0.08015945001900554
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 13,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 154,
+   "planted gain": {
+    "every node once": 0.04366576792957383,
+    "every owner once": 0.0349166824789372
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12886260790251267,
+     "every owner once": 0.13584832270499347
+    },
+    "rewired": {
+     "every node once": 0.11842854782927265,
+     "every owner once": 0.12115532142977922
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.01043406007324002,
+      -0.01640822401801778,
+      0.042576422855284464
+     ],
+     "every owner once": [
+      0.014693001275214251,
+      -0.013016033864872831,
+      0.05019863205712812
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 13,
+   "labeled_fraud_test": 157,
+   "fraud_owners_test": 152,
+   "planted gain": {
+    "every node once": 0.10927362986949729,
+    "every owner once": 0.09699623351833517
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15317069140730627,
+     "every owner once": 0.15580846660703696
+    },
+    "rewired": {
+     "every node once": 0.11943303451106803,
+     "every owner once": 0.12123437300626053
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03373765689623824,
+      -0.0001086242972025161,
+      0.06245473641561416
+     ],
+     "every owner once": [
+      0.03457409360077643,
+      0.0003886158375294823,
+      0.06147906360056169
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 13,
+   "labeled_fraud_test": 126,
+   "fraud_owners_test": 124,
+   "planted gain": {
+    "every node once": 0.10461600065815344,
+    "every owner once": 0.1012269113939138
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12027627670680144,
+     "every owner once": 0.12668910225981153
+    },
+    "rewired": {
+     "every node once": 0.11779647117917094,
+     "every owner once": 0.11725874344336722
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0024798055276304964,
+      -0.04645453103220693,
+      0.04772809310391541
+     ],
+     "every owner once": [
+      0.009430358816444315,
+      -0.04203471417016549,
+      0.0527106745230436
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.01755449588520555,
+      -0.026701242932019708,
+      0.06186418273067865
+     ],
+     "every owner once": [
+      0.02122883428062583,
+      -0.017545344586741597,
+      0.06173520959520515
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 14,
+   "labeled_fraud_test": 162,
+   "fraud_owners_test": 156,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0816809595791159,
+     "every owner once": 0.08426075415951097
+    },
+    "rewired": {
+     "every node once": 0.07938857700709724,
+     "every owner once": 0.08370539097411063
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.002292382572018664,
+      -0.019112212384829217,
+      0.025895599332960498
+     ],
+     "every owner once": [
+      0.0005553631854003371,
+      -0.02156570046683385,
+      0.02633648074984769
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 14,
+   "labeled_fraud_test": 116,
+   "fraud_owners_test": 115,
+   "planted gain": {
+    "every node once": 0.042350112144785415,
+    "every owner once": 0.0376408736268625
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08205606692168241,
+     "every owner once": 0.0868814938412759
+    },
+    "rewired": {
+     "every node once": 0.08188072951641209,
+     "every owner once": 0.0857393413279329
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.00017533740527031494,
+      -0.03982838504258603,
+      0.0387815519608368
+     ],
+     "every owner once": [
+      0.0011421525133430005,
+      -0.03885096400890752,
+      0.040012966582794816
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 14,
+   "labeled_fraud_test": 151,
+   "fraud_owners_test": 150,
+   "planted gain": {
+    "every node once": 0.0973302390325564,
+    "every owner once": 0.08069386267805653
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12897335484657316,
+     "every owner once": 0.12947325462919446
+    },
+    "rewired": {
+     "every node once": 0.08095880656116125,
+     "every owner once": 0.08310668073011679
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04801454828541191,
+      0.023688576385621874,
+      0.08420111445374014
+     ],
+     "every owner once": [
+      0.04636657389907767,
+      0.02235533720951678,
+      0.08232837219087369
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 14,
+   "labeled_fraud_test": 98,
+   "fraud_owners_test": 98,
+   "planted gain": {
+    "every node once": 0.10673615720252576,
+    "every owner once": 0.09127039422083397
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.06979341905918954,
+     "every owner once": 0.07103070204352264
+    },
+    "rewired": {
+     "every node once": 0.05379169192086669,
+     "every owner once": 0.05587804359769887
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.016001727138322847,
+      -0.01469209286987155,
+      0.03917674760747895
+     ],
+     "every owner once": [
+      0.015152658445823773,
+      -0.014935546525529463,
+      0.03797188972997036
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.03689079017143426,
+      0.010704490694419536,
+      0.07308479084275185
+     ],
+     "every owner once": [
+      0.0355114500515287,
+      0.009124460765238996,
+      0.07141523857470257
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 15,
+   "labeled_fraud_test": 148,
+   "fraud_owners_test": 145,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08824292847614797,
+     "every owner once": 0.0894830689221118
+    },
+    "rewired": {
+     "every node once": 0.10096087081191117,
+     "every owner once": 0.10234578786617778
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.012717942335763205,
+      -0.035684660921688996,
+      0.00870510695839155
+     ],
+     "every owner once": [
+      -0.012862718944065973,
+      -0.03813225217944569,
+      0.00929260083469257
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 15,
+   "labeled_fraud_test": 167,
+   "fraud_owners_test": 167,
+   "planted gain": {
+    "every node once": 0.024582728613918844,
+    "every owner once": 0.024961455817383363
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08945841698239976,
+     "every owner once": 0.09068982590723296
+    },
+    "rewired": {
+     "every node once": 0.07879022252129099,
+     "every owner once": 0.07992848688366283
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.010668194461108768,
+      -0.011645448309471888,
+      0.0279691008221751
+     ],
+     "every owner once": [
+      0.010761339023570127,
+      -0.011842929709861208,
+      0.028268750976378598
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 15,
+   "labeled_fraud_test": 147,
+   "fraud_owners_test": 147,
+   "planted gain": {
+    "every node once": 0.09579595122663,
+    "every owner once": 0.09829211565790996
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09241938300798762,
+     "every owner once": 0.09358184362659226
+    },
+    "rewired": {
+     "every node once": 0.09153162723523456,
+     "every owner once": 0.09229606833411899
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.00088775577275306,
+      -0.024243147452520694,
+      0.024118869613139866
+     ],
+     "every owner once": [
+      0.0012857752924732707,
+      -0.02351278459219195,
+      0.02435803132679527
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 15,
+   "labeled_fraud_test": 123,
+   "fraud_owners_test": 122,
+   "planted gain": {
+    "every node once": 0.12451066158232252,
+    "every owner once": 0.12386021676397048
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07311077569907382,
+     "every owner once": 0.07363237645523654
+    },
+    "rewired": {
+     "every node once": 0.04857524371873691,
+     "every owner once": 0.049233332580480675
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.024535531980336908,
+      0.007091518248897933,
+      0.05211387166546444
+     ],
+     "every owner once": [
+      0.024399043874755867,
+      0.007495941618760972,
+      0.05185367285595912
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.03999819889055525,
+      0.018198136117508004,
+      0.06842034301355619
+     ],
+     "every owner once": [
+      0.04024107658309742,
+      0.018274837548732718,
+      0.0687211485551098
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 16,
+   "labeled_fraud_test": 164,
+   "fraud_owners_test": 143,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0811605097516912,
+     "every owner once": 0.07607758113277162
+    },
+    "rewired": {
+     "every node once": 0.09900478756491762,
+     "every owner once": 0.09733088528774086
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.017844277813226422,
+      -0.048817988812075976,
+      0.003502169088980119
+     ],
+     "every owner once": [
+      -0.021253304154969246,
+      -0.05649235218486182,
+      0.0025974033699647115
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 16,
+   "labeled_fraud_test": 164,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.026392746496722685,
+    "every owner once": 0.03205596679008128
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08336641120086821,
+     "every owner once": 0.08265693464808659
+    },
+    "rewired": {
+     "every node once": 0.09035465266856092,
+     "every owner once": 0.0872953955004045
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.00698824146769271,
+      -0.03239595366712796,
+      0.012096932384244545
+     ],
+     "every owner once": [
+      -0.004638460852317908,
+      -0.034645350132939845,
+      0.015997973706113576
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 16,
+   "labeled_fraud_test": 209,
+   "fraud_owners_test": 143,
+   "planted gain": {
+    "every node once": 0.4045229524205339,
+    "every owner once": 0.18928530733915488
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14931716550804855,
+     "every owner once": 0.12622593981906569
+    },
+    "rewired": {
+     "every node once": 0.12144706644605427,
+     "every owner once": 0.0951951781399667
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02787009906199428,
+      -0.0022896354986545564,
+      0.06710219189326476
+     ],
+     "every owner once": [
+      0.03103076167909899,
+      0.003812090856545292,
+      0.07345661985238701
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 16,
+   "labeled_fraud_test": 102,
+   "fraud_owners_test": 92,
+   "planted gain": {
+    "every node once": 0.06022651552659419,
+    "every owner once": 0.09659738307012694
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.044695334114794656,
+     "every owner once": 0.04507639260306205
+    },
+    "rewired": {
+     "every node once": 0.05543778139611853,
+     "every owner once": 0.05074970685564217
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.010742447281323876,
+      -0.027514255688440313,
+      0.0002126690083739082
+     ],
+     "every owner once": [
+      -0.005673314252580115,
+      -0.01752471661347209,
+      0.0032204300475130987
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      -0.006164646027338794,
+      -0.02301234190595801,
+      0.015277904039402044
+     ],
+     "every owner once": [
+      0.004849924365587649,
+      -0.00922000430383811,
+      0.0320655521737686
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 17,
+   "labeled_fraud_test": 168,
+   "fraud_owners_test": 154,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14392850327299425,
+     "every owner once": 0.13543015327798288
+    },
+    "rewired": {
+     "every node once": 0.13847634758942817,
+     "every owner once": 0.13561865938774992
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.005452155683566079,
+      -0.030078974307777787,
+      0.040829188594422666
+     ],
+     "every owner once": [
+      -0.00018850610976703375,
+      -0.03487876020019443,
+      0.0375678002573929
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 17,
+   "labeled_fraud_test": 160,
+   "fraud_owners_test": 155,
+   "planted gain": {
+    "every node once": 0.03015958324851281,
+    "every owner once": 0.030901639880241638
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12396829839898493,
+     "every owner once": 0.12964714752109455
+    },
+    "rewired": {
+     "every node once": 0.13229612453951692,
+     "every owner once": 0.13443216801497135
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.008327826140531985,
+      -0.03312513122425813,
+      0.024812889494126546
+     ],
+     "every owner once": [
+      -0.0047850204938768015,
+      -0.031443069025775046,
+      0.027536232656524544
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 17,
+   "labeled_fraud_test": 154,
+   "fraud_owners_test": 143,
+   "planted gain": {
+    "every node once": 0.10258176486218198,
+    "every owner once": 0.10829876485974088
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1369724661491993,
+     "every owner once": 0.12857227163355783
+    },
+    "rewired": {
+     "every node once": 0.10075135803910513,
+     "every owner once": 0.09968164904586975
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03622110811009417,
+      -0.002990524875435755,
+      0.07127354693987639
+     ],
+     "every owner once": [
+      0.028890622587688083,
+      -0.012063113532751153,
+      0.0628224677697683
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 17,
+   "labeled_fraud_test": 105,
+   "fraud_owners_test": 102,
+   "planted gain": {
+    "every node once": 0.12090971482262818,
+    "every owner once": 0.11092145705319817
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08756652252343446,
+     "every owner once": 0.08817101839135182
+    },
+    "rewired": {
+     "every node once": 0.0660193181309055,
+     "every owner once": 0.06634624071208431
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.021547204392528954,
+      -0.0024681796178249453,
+      0.049860369052562636
+     ],
+     "every owner once": [
+      0.021824777679267507,
+      -0.001994468249469248,
+      0.05118634214457722
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.02708098181715944,
+      0.004923267912419654,
+      0.05117286573953985
+     ],
+     "every owner once": [
+      0.026570443861713658,
+      0.004227609826778685,
+      0.05005981949599771
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 18,
+   "labeled_fraud_test": 186,
+   "fraud_owners_test": 156,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12334657522352306,
+     "every owner once": 0.12624922644298828
+    },
+    "rewired": {
+     "every node once": 0.10607964551897966,
+     "every owner once": 0.10330708772972569
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017266929704543396,
+      -0.00464681512858854,
+      0.04782897113554535
+     ],
+     "every owner once": [
+      0.02294213871326259,
+      -0.0032708802371566492,
+      0.05814765096972468
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 18,
+   "labeled_fraud_test": 170,
+   "fraud_owners_test": 168,
+   "planted gain": {
+    "every node once": 0.017502316063712497,
+    "every owner once": 0.019244286396738697
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.22369306404438427,
+     "every owner once": 0.21998032622060346
+    },
+    "rewired": {
+     "every node once": 0.16127325664262515,
+     "every owner once": 0.16055232922392523
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.06241980740175912,
+      0.021362889630198955,
+      0.1129664744713634
+     ],
+     "every owner once": [
+      0.05942799699667822,
+      0.019323591282611983,
+      0.10976817410413467
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 18,
+   "labeled_fraud_test": 161,
+   "fraud_owners_test": 152,
+   "planted gain": {
+    "every node once": 0.07346677151333408,
+    "every owner once": 0.07674061756669776
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.29406845213453403,
+     "every owner once": 0.3074933087378598
+    },
+    "rewired": {
+     "every node once": 0.23302469819820423,
+     "every owner once": 0.2405692063269351
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0610437539363298,
+      0.010111760157368662,
+      0.11669899121567871
+     ],
+     "every owner once": [
+      0.0669241024109247,
+      0.012211845157471101,
+      0.11733012331997196
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 18,
+   "labeled_fraud_test": 107,
+   "fraud_owners_test": 105,
+   "planted gain": {
+    "every node once": 0.04670009855292584,
+    "every owner once": 0.0483390436643637
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1174431435906997,
+     "every owner once": 0.11311481405304144
+    },
+    "rewired": {
+     "every node once": 0.11225314392159261,
+     "every owner once": 0.11190304429731193
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.00518999966910709,
+      -0.030775045890897197,
+      0.03781109376660532
+     ],
+     "every owner once": [
+      0.0012117697557295082,
+      -0.033854116459087126,
+      0.03226119276045598
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.023458746321843804,
+      -0.025088775006986974,
+      0.06318549601067575
+     ],
+     "every owner once": [
+      0.019441713677835842,
+      -0.03061014239602892,
+      0.058336983414825495
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 19,
+   "labeled_fraud_test": 152,
+   "fraud_owners_test": 148,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.10991800549810114,
+     "every owner once": 0.13492889923547938
+    },
+    "rewired": {
+     "every node once": 0.12267545340954084,
+     "every owner once": 0.14886063545533
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.012757447911439693,
+      -0.03305534746225886,
+      0.006701779146084349
+     ],
+     "every owner once": [
+      -0.01393173621985061,
+      -0.03954342895483733,
+      0.010618330330419935
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 19,
+   "labeled_fraud_test": 169,
+   "fraud_owners_test": 164,
+   "planted gain": {
+    "every node once": 0.06438547603221348,
+    "every owner once": 0.013503674224606604
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11664942721451577,
+     "every owner once": 0.13131742896793097
+    },
+    "rewired": {
+     "every node once": 0.1138509165136588,
+     "every owner once": 0.13891286123713406
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.00279851070085696,
+      -0.02870963772894767,
+      0.02710003006657241
+     ],
+     "every owner once": [
+      -0.0075954322692030896,
+      -0.046757368437044707,
+      0.022251732618478962
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 19,
+   "labeled_fraud_test": 385,
+   "fraud_owners_test": 153,
+   "planted gain": {
+    "every node once": -0.24002446379373388,
+    "every owner once": 0.10279790533903896
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.23622525895667174,
+     "every owner once": 0.21740515190558846
+    },
+    "rewired": {
+     "every node once": 0.2799469840743913,
+     "every owner once": 0.18701154307688056
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.043721725117719545,
+      -0.09036981828032203,
+      0.058107829298873315
+     ],
+     "every owner once": [
+      0.030393608828707896,
+      -0.02780234327199427,
+      0.07715056457304431
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 19,
+   "labeled_fraud_test": 132,
+   "fraud_owners_test": 110,
+   "planted gain": {
+    "every node once": 0.14898722398404354,
+    "every owner once": 0.1059169647199496
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11302199909391553,
+     "every owner once": 0.12888871473734037
+    },
+    "rewired": {
+     "every node once": 0.08760492714747307,
+     "every owner once": 0.09507226881675467
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02541707194644245,
+      0.0012398826152438683,
+      0.06880884329964061
+     ],
+     "every owner once": [
+      0.033816445920585705,
+      0.0012600750428594714,
+      0.08191555526253369
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.0201981308896772,
+      -0.006238633877783368,
+      0.053548045772566576
+     ],
+     "every owner once": [
+      0.025080709737832968,
+      -0.008202424652192472,
+      0.06821360976362413
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 20,
+   "labeled_fraud_test": 128,
+   "fraud_owners_test": 128,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09522832659929965,
+     "every owner once": 0.09621447487677122
+    },
+    "rewired": {
+     "every node once": 0.09073057873351908,
+     "every owner once": 0.0917507228826322
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.004497747865780569,
+      -0.024877659496280048,
+      0.028891972770368403
+     ],
+     "every owner once": [
+      0.004463751994139023,
+      -0.024680850290154866,
+      0.028790539353136076
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 20,
+   "labeled_fraud_test": 176,
+   "fraud_owners_test": 152,
+   "planted gain": {
+    "every node once": 0.052592564625010274,
+    "every owner once": 0.020675988432842074
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12764851230322713,
+     "every owner once": 0.12150588365970719
+    },
+    "rewired": {
+     "every node once": 0.12442360974538778,
+     "every owner once": 0.11830639077770559
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.003224902557839346,
+      -0.019210026484619513,
+      0.026728263710938786
+     ],
+     "every owner once": [
+      0.003199492882001595,
+      -0.01895304308532271,
+      0.02707678369089488
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 20,
+   "labeled_fraud_test": 170,
+   "fraud_owners_test": 145,
+   "planted gain": {
+    "every node once": 0.19542322319336666,
+    "every owner once": 0.10531552609972092
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.18785069637164797,
+     "every owner once": 0.17658817779522207
+    },
+    "rewired": {
+     "every node once": 0.14753582536474433,
+     "every owner once": 0.1464935615658221
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.040314871006903646,
+      -0.025450622478765145,
+      0.10362428383832108
+     ],
+     "every owner once": [
+      0.030094616229399962,
+      -0.032561148758523596,
+      0.08757140032064657
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 20,
+   "labeled_fraud_test": 109,
+   "fraud_owners_test": 92,
+   "planted gain": {
+    "every node once": 0.14823764311368362,
+    "every owner once": 0.08987247302842583
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.10452633956492827,
+     "every owner once": 0.07452113795934523
+    },
+    "rewired": {
+     "every node once": 0.08894278899300052,
+     "every owner once": 0.07864049485196845
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.015583550571927743,
+      -0.03420731769940562,
+      0.08075393267077904
+     ],
+     "every owner once": [
+      -0.004119356892623216,
+      -0.044238136719446916,
+      0.0385355899103685
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.017068424048990172,
+      -0.03030645115772745,
+      0.06645676699844186
+     ],
+     "every owner once": [
+      -0.0016292302637320871,
+      -0.04025143141519018,
+      0.040683670419846295
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 21,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 156,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07810805192053433,
+     "every owner once": 0.08012495470863416
+    },
+    "rewired": {
+     "every node once": 0.07947154746280359,
+     "every owner once": 0.08072180185519792
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0013634955422692635,
+      -0.02037358072458516,
+      0.020718535436589323
+     ],
+     "every owner once": [
+      -0.0005968471465637587,
+      -0.019345749764464213,
+      0.02237937371352855
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 21,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.028893519474419982,
+    "every owner once": 0.029226568805791525
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08585618039084991,
+     "every owner once": 0.087012749401812
+    },
+    "rewired": {
+     "every node once": 0.09772050869338668,
+     "every owner once": 0.09723914312447883
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.011864328302536767,
+      -0.04415524550313955,
+      0.018002305142778306
+     ],
+     "every owner once": [
+      -0.01022639372266683,
+      -0.04155281264173133,
+      0.019542288990671702
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 21,
+   "labeled_fraud_test": 142,
+   "fraud_owners_test": 140,
+   "planted gain": {
+    "every node once": 0.10701170753935649,
+    "every owner once": 0.10416697761803877
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14934808015506498,
+     "every owner once": 0.15109320993640873
+    },
+    "rewired": {
+     "every node once": 0.10439626365941304,
+     "every owner once": 0.1066347288101425
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04495181649565194,
+      0.002998879668769735,
+      0.08945427537310092
+     ],
+     "every owner once": [
+      0.04445848112626623,
+      0.00254469090825512,
+      0.08838130742765948
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 21,
+   "labeled_fraud_test": 94,
+   "fraud_owners_test": 92,
+   "planted gain": {
+    "every node once": 0.10305560963423585,
+    "every owner once": 0.09366458914599671
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0939098303804401,
+     "every owner once": 0.09499136849100907
+    },
+    "rewired": {
+     "every node once": 0.08028649403034233,
+     "every owner once": 0.08095523648561644
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.01362333635009777,
+      -0.01864525534745202,
+      0.06073211072403996
+     ],
+     "every owner once": [
+      0.014036132005392638,
+      -0.01912938493983508,
+      0.062187315538103846
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.040152193563353464,
+      0.007514289499455971,
+      0.08557808092701985
+     ],
+     "every owner once": [
+      0.0410963194149932,
+      0.007771619665235856,
+      0.0881891189168793
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 22,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 145,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08545089058162549,
+     "every owner once": 0.08471969274576058
+    },
+    "rewired": {
+     "every node once": 0.10105384044755622,
+     "every owner once": 0.10132955433899672
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.015602949865930735,
+      -0.030551308431034405,
+      -0.003691983526522163
+     ],
+     "every owner once": [
+      -0.016609861593236144,
+      -0.03264259291866699,
+      -0.004759279601132859
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 22,
+   "labeled_fraud_test": 186,
+   "fraud_owners_test": 171,
+   "planted gain": {
+    "every node once": 0.050959119230449934,
+    "every owner once": 0.02815869768570098
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11862618930486589,
+     "every owner once": 0.11252010669284729
+    },
+    "rewired": {
+     "every node once": 0.09722851026066394,
+     "every owner once": 0.09262767210735101
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02139767904420195,
+      -0.00432921036243662,
+      0.044697112560013304
+     ],
+     "every owner once": [
+      0.019892434585496277,
+      -0.0027728497338422938,
+      0.04458224285725288
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 22,
+   "labeled_fraud_test": 183,
+   "fraud_owners_test": 147,
+   "planted gain": {
+    "every node once": 0.1770676364473221,
+    "every owner once": 0.10863954424606423
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.21927803201036364,
+     "every owner once": 0.18686802560444443
+    },
+    "rewired": {
+     "every node once": 0.14599285674729037,
+     "every owner once": 0.13039144341043923
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.07328517526307327,
+      0.01810468025047346,
+      0.12767641429353213
+     ],
+     "every owner once": [
+      0.0564765821940052,
+      -0.003841630605645991,
+      0.11032963897977341
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 22,
+   "labeled_fraud_test": 123,
+   "fraud_owners_test": 112,
+   "planted gain": {
+    "every node once": 0.06284739211203152,
+    "every owner once": 0.05116510496092039
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12576292753856913,
+     "every owner once": 0.1253994872707957
+    },
+    "rewired": {
+     "every node once": 0.09307663521354903,
+     "every owner once": 0.09048452596893926
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0326862923250201,
+      -0.004706373255620624,
+      0.08285139645648332
+     ],
+     "every owner once": [
+      0.03491496130185644,
+      -0.0015750803642150743,
+      0.08012170428459008
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.06655468013022874,
+      0.021716851632722033,
+      0.11245551367017421
+     ],
+     "every owner once": [
+      0.07879181214635185,
+      0.03225558706977425,
+      0.1310188546424035
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 23,
+   "labeled_fraud_test": 147,
+   "fraud_owners_test": 140,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.06126969125371932,
+     "every owner once": 0.062304465884699234
+    },
+    "rewired": {
+     "every node once": 0.05846301991623118,
+     "every owner once": 0.06092670206732487
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0028066713374881383,
+      -0.008477799569124821,
+      0.016389551080953253
+     ],
+     "every owner once": [
+      0.0013777638173743667,
+      -0.012255255246708768,
+      0.01701935348278026
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 23,
+   "labeled_fraud_test": 143,
+   "fraud_owners_test": 125,
+   "planted gain": {
+    "every node once": 0.04875130893898782,
+    "every owner once": 0.02359148378853633
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07172203920158753,
+     "every owner once": 0.06422437451626463
+    },
+    "rewired": {
+     "every node once": 0.07225976924020415,
+     "every owner once": 0.0724988668410771
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0005377300386166239,
+      -0.027445603989185028,
+      0.03220927405729392
+     ],
+     "every owner once": [
+      -0.008274492324812477,
+      -0.03518448191589086,
+      0.014949688301047233
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 23,
+   "labeled_fraud_test": 206,
+   "fraud_owners_test": 156,
+   "planted gain": {
+    "every node once": 0.09163150627087935,
+    "every owner once": 0.10613142785670368
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09407357615381991,
+     "every owner once": 0.10438176161110854
+    },
+    "rewired": {
+     "every node once": 0.07752993328676971,
+     "every owner once": 0.06451433966949716
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.016543642867050193,
+      -0.021638344143995698,
+      0.0681700643492377
+     ],
+     "every owner once": [
+      0.039867421941611386,
+      0.018411750155245894,
+      0.0758877358980331
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 23,
+   "labeled_fraud_test": 91,
+   "fraud_owners_test": 89,
+   "planted gain": {
+    "every node once": 0.131103987639164,
+    "every owner once": 0.11926712109585338
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.063156175699975,
+     "every owner once": 0.06323643478863093
+    },
+    "rewired": {
+     "every node once": 0.040226068744185606,
+     "every owner once": 0.04192457904500533
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.022930106955789398,
+      0.006032653013643646,
+      0.041975909450852354
+     ],
+     "every owner once": [
+      0.021311855743625603,
+      0.0031040777757040303,
+      0.04037129937603218
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.04640440153309671,
+      0.018903226238514006,
+      0.08881994847805752
+     ],
+     "every owner once": [
+      0.04465657408594307,
+      0.016651651294477772,
+      0.08760283683968136
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 24,
+   "labeled_fraud_test": 152,
+   "fraud_owners_test": 148,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.061416701531977605,
+     "every owner once": 0.06133093127551348
+    },
+    "rewired": {
+     "every node once": 0.06578794624458612,
+     "every owner once": 0.06577263863048541
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.00437124471260851,
+      -0.017335192021915257,
+      0.009879071307574032
+     ],
+     "every owner once": [
+      -0.00444170735497193,
+      -0.017698556317577226,
+      0.009992897328646081
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 24,
+   "labeled_fraud_test": 150,
+   "fraud_owners_test": 138,
+   "planted gain": {
+    "every node once": 0.0368298954513656,
+    "every owner once": 0.03094118397450346
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07910042804237345,
+     "every owner once": 0.06527086093079316
+    },
+    "rewired": {
+     "every node once": 0.06204242531293052,
+     "every owner once": 0.057748294849643875
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017058002729442932,
+      -0.00831052011514679,
+      0.060843207356641386
+     ],
+     "every owner once": [
+      0.00752256608114929,
+      -0.013907188658067936,
+      0.031958634317054146
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 24,
+   "labeled_fraud_test": 137,
+   "fraud_owners_test": 125,
+   "planted gain": {
+    "every node once": 0.10592138569756401,
+    "every owner once": 0.1033251140480396
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11033873786584818,
+     "every owner once": 0.1023443238550509
+    },
+    "rewired": {
+     "every node once": 0.1005342692672273,
+     "every owner once": 0.10173235711662645
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.009804468598620872,
+      -0.0383064971097427,
+      0.04642499915688621
+     ],
+     "every owner once": [
+      0.000611966738424452,
+      -0.05291508771807893,
+      0.0371139340961498
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 24,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 103,
+   "planted gain": {
+    "every node once": 0.1914397967498652,
+    "every owner once": 0.11721165040391346
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08444541464938617,
+     "every owner once": 0.06547063868104844
+    },
+    "rewired": {
+     "every node once": 0.05890356703626635,
+     "every owner once": 0.04907939802615839
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02554184761311982,
+      0.0048350354895401295,
+      0.059877972385173096
+     ],
+     "every owner once": [
+      0.016391240654890046,
+      -0.00553221262751355,
+      0.04527852630565508
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.02977944253484896,
+      0.003760041999363367,
+      0.06289671796921395
+     ],
+     "every owner once": [
+      0.02692444291998837,
+      0.005228681018079257,
+      0.054202307699011736
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 25,
+   "labeled_fraud_test": 134,
+   "fraud_owners_test": 130,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09294057732070501,
+     "every owner once": 0.09312284608218516
+    },
+    "rewired": {
+     "every node once": 0.07826883265092546,
+     "every owner once": 0.07979837000334869
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.014671744669779552,
+      -0.00013527931709235813,
+      0.03138045588737043
+     ],
+     "every owner once": [
+      0.013324476078836467,
+      -0.0014807650031798743,
+      0.030324692608292275
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 25,
+   "labeled_fraud_test": 186,
+   "fraud_owners_test": 150,
+   "planted gain": {
+    "every node once": 0.09861238089424196,
+    "every owner once": 0.02412599669590884
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16225649267041972,
+     "every owner once": 0.15447038036104052
+    },
+    "rewired": {
+     "every node once": 0.1389006607702482,
+     "every owner once": 0.1234125454241314
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.023355831900171514,
+      -0.0038851806486205347,
+      0.05318629376995649
+     ],
+     "every owner once": [
+      0.031057834936909126,
+      0.0044190817389030725,
+      0.06217373118963739
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 25,
+   "labeled_fraud_test": 181,
+   "fraud_owners_test": 149,
+   "planted gain": {
+    "every node once": 0.17426258669876707,
+    "every owner once": 0.06292932158081532
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.17831591025704296,
+     "every owner once": 0.14182979093080134
+    },
+    "rewired": {
+     "every node once": 0.16130851809342303,
+     "every owner once": 0.1261064573655659
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017007392163619933,
+      -0.02161266424864606,
+      0.04900129210949425
+     ],
+     "every owner once": [
+      0.015723333565235448,
+      -0.019086555560110977,
+      0.044294781450632544
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 25,
+   "labeled_fraud_test": 134,
+   "fraud_owners_test": 104,
+   "planted gain": {
+    "every node once": 0.21819218770729293,
+    "every owner once": 0.11517944454946763
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14434034132260298,
+     "every owner once": 0.1172881770958147
+    },
+    "rewired": {
+     "every node once": 0.11733954392037514,
+     "every owner once": 0.09650950326425939
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02700079740222784,
+      -0.010017049958579697,
+      0.06725617928833799
+     ],
+     "every owner once": [
+      0.020778673831555308,
+      -0.019544241619004175,
+      0.06505461810925829
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.0522662759614351,
+      0.016535697852254456,
+      0.09628780514413046
+     ],
+     "every owner once": [
+      0.048263092185234474,
+      0.011543309475490112,
+      0.09495195407039
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 26,
+   "labeled_fraud_test": 372,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.24444616500247002,
+     "every owner once": 0.14441744800338516
+    },
+    "rewired": {
+     "every node once": 0.2721962037054332,
+     "every owner once": 0.12596928878286975
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.027750038702963165,
+      -0.05715958431116022,
+      0.04467346593051668
+     ],
+     "every owner once": [
+      0.018448159220515403,
+      -0.019296440444243796,
+      0.05871454246491977
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 26,
+   "labeled_fraud_test": 399,
+   "fraud_owners_test": 147,
+   "planted gain": {
+    "every node once": -0.08946528093393036,
+    "every owner once": 0.03125473400660042
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.2547558665895339,
+     "every owner once": 0.11749298199568532
+    },
+    "rewired": {
+     "every node once": 0.2599861783081933,
+     "every owner once": 0.13762660288820536
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.005230311718659397,
+      -0.04454433367630709,
+      0.01885326432062223
+     ],
+     "every owner once": [
+      -0.020133620892520035,
+      -0.05159576339463144,
+      0.008339189497670995
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 26,
+   "labeled_fraud_test": 161,
+   "fraud_owners_test": 153,
+   "planted gain": {
+    "every node once": 0.16014323849582662,
+    "every owner once": 0.12528494656225914
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14570419135798476,
+     "every owner once": 0.17410563105330926
+    },
+    "rewired": {
+     "every node once": 0.1386002920123272,
+     "every owner once": 0.15909430464937283
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.007103899345657555,
+      -0.023918410261897432,
+      0.04785659319969206
+     ],
+     "every owner once": [
+      0.015011326403936431,
+      -0.022956290316353142,
+      0.06710421112207131
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 26,
+   "labeled_fraud_test": 114,
+   "fraud_owners_test": 114,
+   "planted gain": {
+    "every node once": -0.1847519178478072,
+    "every owner once": 0.1714185049585641
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12281810305782466,
+     "every owner once": 0.14096012637024133
+    },
+    "rewired": {
+     "every node once": 0.09129025011315535,
+     "every owner once": 0.10672194792896003
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03152785294466931,
+      -0.0025972624410651713,
+      0.06908274622656942
+     ],
+     "every owner once": [
+      0.0342381784412813,
+      -0.0025747793462872603,
+      0.07615477305122323
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.008981662792783895,
+      -0.018070352241881034,
+      0.06597004858279747
+     ],
+     "every owner once": [
+      0.04558722065282764,
+      0.008268898358907173,
+      0.08812518460096667
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 27,
+   "labeled_fraud_test": 137,
+   "fraud_owners_test": 133,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.06397729912340994,
+     "every owner once": 0.0654741634177982
+    },
+    "rewired": {
+     "every node once": 0.06173443274464317,
+     "every owner once": 0.06169969958500363
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.002242866378766764,
+      -0.015733324443611234,
+      0.023183567075712716
+     ],
+     "every owner once": [
+      0.003774463832794568,
+      -0.014035438253396863,
+      0.02504124535307436
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 27,
+   "labeled_fraud_test": 129,
+   "fraud_owners_test": 129,
+   "planted gain": {
+    "every node once": 0.04269613144403723,
+    "every owner once": 0.035259345904077546
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09172968996220192,
+     "every owner once": 0.09376087524466653
+    },
+    "rewired": {
+     "every node once": 0.05666026776289159,
+     "every owner once": 0.05960141043719114
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03506942219931033,
+      0.016952390752638147,
+      0.06630614091845116
+     ],
+     "every owner once": [
+      0.03415946480747539,
+      0.016159538493600672,
+      0.06578653034473717
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 27,
+   "labeled_fraud_test": 144,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.12071508895332583,
+    "every owner once": 0.10411614208875117
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1175899775237858,
+     "every owner once": 0.11925522605598068
+    },
+    "rewired": {
+     "every node once": 0.06836001250863682,
+     "every owner once": 0.07302183654420732
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04922996501514898,
+      0.017005955289684155,
+      0.0931567171998942
+     ],
+     "every owner once": [
+      0.04623338951177336,
+      0.010654603900486904,
+      0.09074685785623725
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 27,
+   "labeled_fraud_test": 325,
+   "fraud_owners_test": 100,
+   "planted gain": {
+    "every node once": -0.3881650402887941,
+    "every owner once": 0.12472177345055982
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08358470030647683,
+     "every owner once": 0.09304072155557572
+    },
+    "rewired": {
+     "every node once": 0.08499161748232757,
+     "every owner once": 0.04844860701981154
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0014069171758507443,
+      -0.029973358377090135,
+      0.08489361535747396
+     ],
+     "every owner once": [
+      0.04459211453576418,
+      0.0073196843226867574,
+      0.09331456021932084
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.006985803423888187,
+      -0.030988298846342625,
+      0.10009400555088983
+     ],
+     "every owner once": [
+      0.06192405000091174,
+      0.014205414773152665,
+      0.10783552178216853
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 28,
+   "labeled_fraud_test": 158,
+   "fraud_owners_test": 154,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09141613901124199,
+     "every owner once": 0.12137750604603757
+    },
+    "rewired": {
+     "every node once": 0.09532728743694042,
+     "every owner once": 0.12547883908565852
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.003911148425698438,
+      -0.024454675284852827,
+      0.021653423072778528
+     ],
+     "every owner once": [
+      -0.004101333039620944,
+      -0.03151229050879091,
+      0.02030854695705294
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 28,
+   "labeled_fraud_test": 125,
+   "fraud_owners_test": 118,
+   "planted gain": {
+    "every node once": 0.04313035764200529,
+    "every owner once": 0.027664390404346456
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1036067743286185,
+     "every owner once": 0.11848276686306156
+    },
+    "rewired": {
+     "every node once": 0.0998755339889729,
+     "every owner once": 0.11661083087902531
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0037312403396456,
+      -0.030385109585029622,
+      0.028991183192220424
+     ],
+     "every owner once": [
+      0.0018719359840362465,
+      -0.022448971846910724,
+      0.030119088894723325
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 28,
+   "labeled_fraud_test": 135,
+   "fraud_owners_test": 132,
+   "planted gain": {
+    "every node once": 0.12405671969870058,
+    "every owner once": 0.05738754476169505
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15498329427458352,
+     "every owner once": 0.17953555940220806
+    },
+    "rewired": {
+     "every node once": 0.11608051034185322,
+     "every owner once": 0.14545369088829088
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03890278393273029,
+      -0.0027044655790006747,
+      0.07735485577083343
+     ],
+     "every owner once": [
+      0.034081868513917174,
+      -0.011719770664763127,
+      0.08221390661129059
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 28,
+   "labeled_fraud_test": 327,
+   "fraud_owners_test": 102,
+   "planted gain": {
+    "every node once": -0.24229468854897562,
+    "every owner once": 0.08002082930010215
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1447768782992971,
+     "every owner once": 0.1503580311859216
+    },
+    "rewired": {
+     "every node once": 0.17016247502845175,
+     "every owner once": 0.08376119090436855
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.025385596729154636,
+      -0.09279615150186873,
+      0.11338612360845518
+     ],
+     "every owner once": [
+      0.06659684028155304,
+      0.0227295331424885,
+      0.1244390601852791
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      -0.015244148843102073,
+      -0.08618039476531965,
+      0.11961651470859339
+     ],
+     "every owner once": [
+      0.07926693983932051,
+      0.033497832887234485,
+      0.13153147642394966
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 29,
+   "labeled_fraud_test": 159,
+   "fraud_owners_test": 153,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16063820603823434,
+     "every owner once": 0.16194183733718773
+    },
+    "rewired": {
+     "every node once": 0.12499101535239983,
+     "every owner once": 0.12576681479919527
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03564719068583451,
+      0.007305336540373617,
+      0.07667891813500387
+     ],
+     "every owner once": [
+      0.03617502253799246,
+      0.006791301028423026,
+      0.07865292846282
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 29,
+   "labeled_fraud_test": 124,
+   "fraud_owners_test": 123,
+   "planted gain": {
+    "every node once": -0.00861272925459694,
+    "every owner once": -0.0037017241962818137
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1384134399715755,
+     "every owner once": 0.1439883207472102
+    },
+    "rewired": {
+     "every node once": 0.16500577484412482,
+     "every owner once": 0.16753865870732199
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.026592334872549306,
+      -0.06370012133925648,
+      0.017877786505868416
+     ],
+     "every owner once": [
+      -0.023550337960111772,
+      -0.05902307869135478,
+      0.02246087106170744
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 29,
+   "labeled_fraud_test": 148,
+   "fraud_owners_test": 143,
+   "planted gain": {
+    "every node once": 0.08293759480687068,
+    "every owner once": 0.09504187405824352
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.19771874652780508,
+     "every owner once": 0.20690073773483186
+    },
+    "rewired": {
+     "every node once": 0.1606132400680475,
+     "every owner once": 0.16557611906960604
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.037105506459757576,
+      -0.002562905277204451,
+      0.0822394804622379
+     ],
+     "every owner once": [
+      0.041324618665225826,
+      0.0004518581247880204,
+      0.08919523590780659
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 29,
+   "labeled_fraud_test": 110,
+   "fraud_owners_test": 108,
+   "planted gain": {
+    "every node once": 0.10020570497939646,
+    "every owner once": 0.10046042369212149
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.16045273436234567,
+     "every owner once": 0.1639412042094713
+    },
+    "rewired": {
+     "every node once": 0.11259564790216872,
+     "every owner once": 0.11342437297671763
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.047857086460176945,
+      0.005989998874732445,
+      0.10487030104828729
+     ],
+     "every owner once": [
+      0.050516831232753676,
+      0.007707294506050965,
+      0.10730743321118438
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.06643496623331879,
+      0.026034506914850177,
+      0.12442272596796966
+     ],
+     "every owner once": [
+      0.07232712110708309,
+      0.028658155842923392,
+      0.13111303113041312
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 30,
+   "labeled_fraud_test": 129,
+   "fraud_owners_test": 129,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11327479501272791,
+     "every owner once": 0.11421262667662245
+    },
+    "rewired": {
+     "every node once": 0.11899741148085177,
+     "every owner once": 0.11956403667989003
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.005722616468123859,
+      -0.04122171409366404,
+      0.021434854864188824
+     ],
+     "every owner once": [
+      -0.0053514100032675815,
+      -0.04035717210772034,
+      0.021638813548451395
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 30,
+   "labeled_fraud_test": 141,
+   "fraud_owners_test": 140,
+   "planted gain": {
+    "every node once": 0.052903765129287184,
+    "every owner once": 0.05371409842759581
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1435181752421896,
+     "every owner once": 0.14586799164168804
+    },
+    "rewired": {
+     "every node once": 0.14927669975639316,
+     "every owner once": 0.15110569796152715
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.005758524514203556,
+      -0.04650043227785973,
+      0.03694688165440772
+     ],
+     "every owner once": [
+      -0.005237706319839108,
+      -0.04672452857576592,
+      0.04016179081843227
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 30,
+   "labeled_fraud_test": 148,
+   "fraud_owners_test": 148,
+   "planted gain": {
+    "every node once": 0.0766614551079488,
+    "every owner once": 0.07800740692640393
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.2164432046076818,
+     "every owner once": 0.21709551182469805
+    },
+    "rewired": {
+     "every node once": 0.2063280956378674,
+     "every owner once": 0.20798373354108515
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.010115108969814407,
+      -0.03018262281235208,
+      0.06140986817503668
+     ],
+     "every owner once": [
+      0.009111778283612898,
+      -0.03214756883193338,
+      0.06049309655243411
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 30,
+   "labeled_fraud_test": 90,
+   "fraud_owners_test": 87,
+   "planted gain": {
+    "every node once": 0.09222036799689501,
+    "every owner once": 0.09579388655727339
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12530288575771759,
+     "every owner once": 0.12824867254682815
+    },
+    "rewired": {
+     "every node once": 0.0910358758019566,
+     "every owner once": 0.0922013324319144
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.034267009955760985,
+      -0.002428016897268289,
+      0.08024130497022479
+     ],
+     "every owner once": [
+      0.03604734011491374,
+      -0.0021092449603857303,
+      0.08310316427147589
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.033595516160280364,
+      -0.016263524888106815,
+      0.10232783315134153
+     ],
+     "every owner once": [
+      0.035074486915225106,
+      -0.016016227979193394,
+      0.10230723497555326
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 31,
+   "labeled_fraud_test": 165,
+   "fraud_owners_test": 161,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07749187186176774,
+     "every owner once": 0.07624319051989893
+    },
+    "rewired": {
+     "every node once": 0.08493685130275871,
+     "every owner once": 0.08560742593595035
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.00744497944099097,
+      -0.025310343605002495,
+      0.01043577818267025
+     ],
+     "every owner once": [
+      -0.009364235416051414,
+      -0.02502505388812921,
+      0.006493649570170276
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 31,
+   "labeled_fraud_test": 156,
+   "fraud_owners_test": 148,
+   "planted gain": {
+    "every node once": 0.05858253503731947,
+    "every owner once": 0.03642775158067374
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09352605660587479,
+     "every owner once": 0.0897025598772777
+    },
+    "rewired": {
+     "every node once": 0.0929417629083322,
+     "every owner once": 0.09060474299512614
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0005842936975425927,
+      -0.03913076125427197,
+      0.03726738156493239
+     ],
+     "every owner once": [
+      -0.0009021831178484402,
+      -0.041860853661907275,
+      0.03562535767990451
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 31,
+   "labeled_fraud_test": 182,
+   "fraud_owners_test": 157,
+   "planted gain": {
+    "every node once": 0.2593695871699859,
+    "every owner once": 0.16583292511754827
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15522000782183715,
+     "every owner once": 0.13034642901071608
+    },
+    "rewired": {
+     "every node once": 0.09625023715997783,
+     "every owner once": 0.08531158241350992
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.05896977066185932,
+      0.030330292765926657,
+      0.1107102286313882
+     ],
+     "every owner once": [
+      0.04503484659720616,
+      0.018699645340151224,
+      0.09290729883126123
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 31,
+   "labeled_fraud_test": 108,
+   "fraud_owners_test": 100,
+   "planted gain": {
+    "every node once": 0.06168066234656107,
+    "every owner once": 0.07857956718183609
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0743780871587668,
+     "every owner once": 0.07690433776558521
+    },
+    "rewired": {
+     "every node once": 0.05497207112387347,
+     "every owner once": 0.054477899182581134
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.01940601603489333,
+      0.0032427455208122267,
+      0.0459438813949958
+     ],
+     "every owner once": [
+      0.022426438583004075,
+      0.006385441727113055,
+      0.051662612208469336
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.02980915940872332,
+      0.0076474674867050806,
+      0.06038493877967533
+     ],
+     "every owner once": [
+      0.033550342254353174,
+      0.009018675418834872,
+      0.06687762134773659
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 32,
+   "labeled_fraud_test": 177,
+   "fraud_owners_test": 150,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1291705869335717,
+     "every owner once": 0.12909325274460243
+    },
+    "rewired": {
+     "every node once": 0.10725876036446623,
+     "every owner once": 0.11102746550746534
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.021911826569105466,
+      -0.002804827228327178,
+      0.05488052333455178
+     ],
+     "every owner once": [
+      0.018065787237137088,
+      -0.012912062079358718,
+      0.0553453197500899
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 32,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.03891721273228857,
+    "every owner once": 0.042631946954763134
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.13801769526473717,
+     "every owner once": 0.14184776304686872
+    },
+    "rewired": {
+     "every node once": 0.09957529923707896,
+     "every owner once": 0.10060589300821013
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03844239602765821,
+      -0.00024951466709864824,
+      0.06895796250521405
+     ],
+     "every owner once": [
+      0.04124187003865859,
+      0.0011640663528359877,
+      0.07480607542983567
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 32,
+   "labeled_fraud_test": 152,
+   "fraud_owners_test": 136,
+   "planted gain": {
+    "every node once": 0.10826855075790363,
+    "every owner once": 0.08490934998299263
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.13599128166295316,
+     "every owner once": 0.1536998807656642
+    },
+    "rewired": {
+     "every node once": 0.08512878282034118,
+     "every owner once": 0.08506514914071364
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.05086249884261197,
+      0.006345133965203945,
+      0.10101041725284192
+     ],
+     "every owner once": [
+      0.06863473162495057,
+      0.021571393945984937,
+      0.1201413716445132
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 32,
+   "labeled_fraud_test": 111,
+   "fraud_owners_test": 110,
+   "planted gain": {
+    "every node once": 0.08633535019718894,
+    "every owner once": 0.08585434988251259
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11191538030119577,
+     "every owner once": 0.11297561646947527
+    },
+    "rewired": {
+     "every node once": 0.07038871076181616,
+     "every owner once": 0.0719141231012357
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04152666953937961,
+      0.0040428850577725476,
+      0.08742882491358177
+     ],
+     "every owner once": [
+      0.04106149336823957,
+      0.0029717989738760058,
+      0.08695678381400176
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.05373493340701631,
+      0.016337959824182378,
+      0.10231204081184127
+     ],
+     "every owner once": [
+      0.053142243503921535,
+      0.01637416083298569,
+      0.1024956098498373
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 33,
+   "labeled_fraud_test": 122,
+   "fraud_owners_test": 118,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.055922657444590726,
+     "every owner once": 0.059483455896438664
+    },
+    "rewired": {
+     "every node once": 0.06597345604288195,
+     "every owner once": 0.07168915735068708
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.010050798598291222,
+      -0.034829603401545804,
+      0.010239630989337372
+     ],
+     "every owner once": [
+      -0.012205701454248416,
+      -0.04283250693375621,
+      0.01387153708814946
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 33,
+   "labeled_fraud_test": 170,
+   "fraud_owners_test": 146,
+   "planted gain": {
+    "every node once": 0.07123814276454524,
+    "every owner once": 0.023765856903100874
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12450211673111841,
+     "every owner once": 0.12188229848778495
+    },
+    "rewired": {
+     "every node once": 0.10501098396103382,
+     "every owner once": 0.10923493322120266
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.019491132770084588,
+      -0.013046847240746588,
+      0.05579359257947827
+     ],
+     "every owner once": [
+      0.012647365266582292,
+      -0.02121249267447831,
+      0.04200204816565936
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 33,
+   "labeled_fraud_test": 147,
+   "fraud_owners_test": 126,
+   "planted gain": {
+    "every node once": 0.1429608402109599,
+    "every owner once": 0.0861422648613337
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12793604948131826,
+     "every owner once": 0.1449588652921839
+    },
+    "rewired": {
+     "every node once": 0.08956806254802104,
+     "every owner once": 0.0954231875410621
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.038367986933297224,
+      0.009981741398821213,
+      0.0732446954194156
+     ],
+     "every owner once": [
+      0.049535677751121804,
+      0.01135222366976208,
+      0.08731562231669364
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 33,
+   "labeled_fraud_test": 98,
+   "fraud_owners_test": 89,
+   "planted gain": {
+    "every node once": 0.1465469661210041,
+    "every owner once": 0.11514176954253641
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07899904088438446,
+     "every owner once": 0.08374929036718426
+    },
+    "rewired": {
+     "every node once": 0.0547970997908477,
+     "every owner once": 0.0589511322849889
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02420194109353676,
+      -0.00757068273811173,
+      0.06991244311147947
+     ],
+     "every owner once": [
+      0.024798158082195362,
+      -0.011205071836125902,
+      0.07208215564520326
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.012088037202181393,
+      -0.02218549548105556,
+      0.05235537125669864
+     ],
+     "every owner once": [
+      0.011582146385019934,
+      -0.026876672068423094,
+      0.05356125568262811
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 34,
+   "labeled_fraud_test": 146,
+   "fraud_owners_test": 144,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1642986003030762,
+     "every owner once": 0.17715061649569006
+    },
+    "rewired": {
+     "every node once": 0.15737215774993618,
+     "every owner once": 0.1661575944172619
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.006926442553140011,
+      -0.03059054378515521,
+      0.04181366561370919
+     ],
+     "every owner once": [
+      0.010993022078428144,
+      -0.028783410312571804,
+      0.04788902046006172
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 34,
+   "labeled_fraud_test": 137,
+   "fraud_owners_test": 137,
+   "planted gain": {
+    "every node once": 0.05343731804997012,
+    "every owner once": 0.04744010610231181
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1712931174203972,
+     "every owner once": 0.17461436518744455
+    },
+    "rewired": {
+     "every node once": 0.1495149704125624,
+     "every owner once": 0.15456374802822584
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.021778147007834814,
+      -0.013590630209108895,
+      0.06262269534515097
+     ],
+     "every owner once": [
+      0.020050617159218714,
+      -0.018911051397280165,
+      0.060629311554100625
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 34,
+   "labeled_fraud_test": 149,
+   "fraud_owners_test": 137,
+   "planted gain": {
+    "every node once": 0.1515324685917972,
+    "every owner once": 0.14785882420301788
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.23383631353210138,
+     "every owner once": 0.23989713803602386
+    },
+    "rewired": {
+     "every node once": 0.148445922832776,
+     "every owner once": 0.1417966855552387
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.08539039069932539,
+      0.032776553166899716,
+      0.15518301461141268
+     ],
+     "every owner once": [
+      0.09810045248078517,
+      0.05003181785261587,
+      0.16020153258033737
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 34,
+   "labeled_fraud_test": 110,
+   "fraud_owners_test": 101,
+   "planted gain": {
+    "every node once": 0.09965493408525522,
+    "every owner once": 0.10817074633730928
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.12371621939257958,
+     "every owner once": 0.12522214205146862
+    },
+    "rewired": {
+     "every node once": 0.10583945324686281,
+     "every owner once": 0.10464377776941275
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017876766145716774,
+      -0.011523971615350357,
+      0.0587510776593424
+     ],
+     "every owner once": [
+      0.020578364282055867,
+      -0.0106932545400584,
+      0.05842557995823289
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.054117088635633276,
+      0.015289368438011078,
+      0.09399816322452423
+     ],
+     "every owner once": [
+      0.061353650321526315,
+      0.02325644135703352,
+      0.10251482004971511
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 35,
+   "labeled_fraud_test": 140,
+   "fraud_owners_test": 135,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.13604083453101976,
+     "every owner once": 0.13796934410605702
+    },
+    "rewired": {
+     "every node once": 0.14700474825413185,
+     "every owner once": 0.14949289248708478
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.01096391372311209,
+      -0.0474721918475328,
+      0.029989605233303903
+     ],
+     "every owner once": [
+      -0.01152354838102776,
+      -0.05053134853737706,
+      0.029946838233176266
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 35,
+   "labeled_fraud_test": 126,
+   "fraud_owners_test": 124,
+   "planted gain": {
+    "every node once": 0.00884442596381424,
+    "every owner once": 0.007894860794351727
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11434970924055413,
+     "every owner once": 0.1156087797236118
+    },
+    "rewired": {
+     "every node once": 0.11715124296274558,
+     "every owner once": 0.11884267389614876
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0028015337221914544,
+      -0.033477612671581086,
+      0.024940397061895016
+     ],
+     "every owner once": [
+      -0.003233894172536958,
+      -0.035102070761445656,
+      0.02580976414664323
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 35,
+   "labeled_fraud_test": 141,
+   "fraud_owners_test": 139,
+   "planted gain": {
+    "every node once": 0.09046792614277704,
+    "every owner once": 0.09320247263338924
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.23339545974181672,
+     "every owner once": 0.23446268474865334
+    },
+    "rewired": {
+     "every node once": 0.14829015985172528,
+     "every owner once": 0.14995117444757194
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.08510529989009144,
+      0.035896557167794434,
+      0.14637552745428373
+     ],
+     "every owner once": [
+      0.0845115103010814,
+      0.034057200027739036,
+      0.14655479931783666
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 35,
+   "labeled_fraud_test": 99,
+   "fraud_owners_test": 98,
+   "planted gain": {
+    "every node once": 0.12329334987769486,
+    "every owner once": 0.12431611323362751
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1373724125727636,
+     "every owner once": 0.1396494071360077
+    },
+    "rewired": {
+     "every node once": 0.11928551285497645,
+     "every owner once": 0.12210089185680416
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.018086899717787167,
+      -0.014518552862181972,
+      0.048664530991348584
+     ],
+     "every owner once": [
+      0.01754851527920355,
+      -0.014941478507513229,
+      0.048884040518528266
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.03622188341354726,
+      -0.0064461361520196945,
+      0.07254553137673456
+     ],
+     "every owner once": [
+      0.03523584470366878,
+      -0.007457667333403876,
+      0.07233579675784355
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 36,
+   "labeled_fraud_test": 141,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.06271282119247672,
+     "every owner once": 0.06443611855542228
+    },
+    "rewired": {
+     "every node once": 0.0707555356325165,
+     "every owner once": 0.0727132909365336
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.008042714440039789,
+      -0.02330038146396289,
+      0.004163862644003203
+     ],
+     "every owner once": [
+      -0.008277172381111322,
+      -0.023771193774601143,
+      0.004091072382663584
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 36,
+   "labeled_fraud_test": 130,
+   "fraud_owners_test": 130,
+   "planted gain": {
+    "every node once": 0.020958368642570613,
+    "every owner once": 0.007433480686803773
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09666427589173952,
+     "every owner once": 0.09819747866113716
+    },
+    "rewired": {
+     "every node once": 0.06710792568966514,
+     "every owner once": 0.068968864865166
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.02955635020207438,
+      0.004949206031558276,
+      0.05704572888310897
+     ],
+     "every owner once": [
+      0.029228613795971164,
+      0.004495525592767069,
+      0.05742119878612853
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 36,
+   "labeled_fraud_test": 154,
+   "fraud_owners_test": 154,
+   "planted gain": {
+    "every node once": 0.10397807331110873,
+    "every owner once": 0.08306798720636056
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.15262650394110588,
+     "every owner once": 0.1547918194377328
+    },
+    "rewired": {
+     "every node once": 0.10065936236800478,
+     "every owner once": 0.10329091467569178
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0519671415731011,
+      0.014710391168791142,
+      0.10158752775463468
+     ],
+     "every owner once": [
+      0.051500904762041014,
+      0.011958628931877961,
+      0.10072616386981234
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 36,
+   "labeled_fraud_test": 101,
+   "fraud_owners_test": 101,
+   "planted gain": {
+    "every node once": 0.07581105544429828,
+    "every owner once": 0.05882241531925422
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.0894839850719343,
+     "every owner once": 0.09087916242206776
+    },
+    "rewired": {
+     "every node once": 0.04887286885600804,
+     "every owner once": 0.050904675571083885
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.04061111621592625,
+      0.009778505657144802,
+      0.08725400134273809
+     ],
+     "every owner once": [
+      0.03997448685098387,
+      0.009381899064235692,
+      0.08709088363520788
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.060398279590379966,
+      0.023820926268525357,
+      0.10320272938282248
+     ],
+     "every owner once": [
+      0.05935181599633178,
+      0.023607130996373144,
+      0.10328970678061306
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 37,
+   "labeled_fraud_test": 137,
+   "fraud_owners_test": 133,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08931145893152712,
+     "every owner once": 0.1019179530432336
+    },
+    "rewired": {
+     "every node once": 0.10382387757177244,
+     "every owner once": 0.12188026794538856
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.014512418640245328,
+      -0.035259505629559686,
+      0.00722220294852529
+     ],
+     "every owner once": [
+      -0.019962314902154957,
+      -0.044413591339306016,
+      0.00501689183584677
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 37,
+   "labeled_fraud_test": 366,
+   "fraud_owners_test": 141,
+   "planted gain": {
+    "every node once": 0.0928974092095538,
+    "every owner once": 0.04574084657001584
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.2552701915800068,
+     "every owner once": 0.13994240057834798
+    },
+    "rewired": {
+     "every node once": 0.2516675615786038,
+     "every owner once": 0.14386465676895985
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0036026300014029844,
+      -0.029479413867490475,
+      0.026977447944341166
+     ],
+     "every owner once": [
+      -0.0039222561906118725,
+      -0.04328377001069418,
+      0.03100148936358322
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 37,
+   "labeled_fraud_test": 143,
+   "fraud_owners_test": 131,
+   "planted gain": {
+    "every node once": 0.036628010553096946,
+    "every owner once": 0.07102658069847756
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.14237342914716528,
+     "every owner once": 0.16008369212441448
+    },
+    "rewired": {
+     "every node once": 0.09391506332622651,
+     "every owner once": 0.11255338560518603
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.048458365820938765,
+      0.021435700838818215,
+      0.093959423922459
+     ],
+     "every owner once": [
+      0.047530306519228446,
+      0.0164006387437143,
+      0.10219798001388952
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 37,
+   "labeled_fraud_test": 108,
+   "fraud_owners_test": 99,
+   "planted gain": {
+    "every node once": 0.03614461979273137,
+    "every owner once": 0.10639334672463968
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.10684126457126869,
+     "every owner once": 0.12030110736224194
+    },
+    "rewired": {
+     "every node once": 0.07883443224309675,
+     "every owner once": 0.09340766482876163
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.028006832328171943,
+      0.0023307701171298993,
+      0.05610036513711204
+     ],
+     "every owner once": [
+      0.026893442533480305,
+      -0.002043676186448825,
+      0.05893154138389495
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.01859834660007252,
+      -0.018006632202374404,
+      0.045588556306141385
+     ],
+     "every owner once": [
+      0.012822411747653972,
+      -0.028465990723279017,
+      0.04421157317150322
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 38,
+   "labeled_fraud_test": 232,
+   "fraud_owners_test": 162,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.08506256344088862,
+     "every owner once": 0.06656931291265517
+    },
+    "rewired": {
+     "every node once": 0.08541780534585419,
+     "every owner once": 0.0655610172494293
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.00035524190496556696,
+      -0.015972245747821065,
+      0.02156618801827158
+     ],
+     "every owner once": [
+      0.0010082956632258694,
+      -0.011313503729545581,
+      0.01725538299349668
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 38,
+   "labeled_fraud_test": 169,
+   "fraud_owners_test": 159,
+   "planted gain": {
+    "every node once": 0.01232106799908754,
+    "every owner once": 0.018285784786712778
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.07761384578918229,
+     "every owner once": 0.0763292232296586
+    },
+    "rewired": {
+     "every node once": 0.06712162831712556,
+     "every owner once": 0.06837246794274168
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.010492217472056725,
+      -0.0036030196537801835,
+      0.038736120295410424
+     ],
+     "every owner once": [
+      0.007956755286916917,
+      -0.006324859124389029,
+      0.03698255705991674
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 38,
+   "labeled_fraud_test": 138,
+   "fraud_owners_test": 130,
+   "planted gain": {
+    "every node once": 0.08016749636240111,
+    "every owner once": 0.09403067016237078
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.09518561599819693,
+     "every owner once": 0.096076323920907
+    },
+    "rewired": {
+     "every node once": 0.07802809633265977,
+     "every owner once": 0.07987807301643665
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.017157519665537163,
+      -0.028233832659337692,
+      0.05592524665532294
+     ],
+     "every owner once": [
+      0.016198250904470343,
+      -0.028938215308740897,
+      0.0570968650454829
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 38,
+   "labeled_fraud_test": 164,
+   "fraud_owners_test": 107,
+   "planted gain": {
+    "every node once": -0.03903698641612857,
+    "every owner once": 0.06716486087787601
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1500692847794189,
+     "every owner once": 0.08642827637891141
+    },
+    "rewired": {
+     "every node once": 0.06929627874169629,
+     "every owner once": 0.04941958844346553
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0807730060377226,
+      0.019767183452992578,
+      0.1444352375600727
+     ],
+     "every owner once": [
+      0.037008687935445886,
+      0.013528804658745765,
+      0.06448306476400835
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.08918424771791789,
+      0.02972141783214958,
+      0.15559651578342396
+     ],
+     "every owner once": [
+      0.050255367078941876,
+      0.024637609864541093,
+      0.08266169357191522
+     ]
+    }
+   }
+  },
+  {
+   "setting": "nothing in the links",
+   "seed": 39,
+   "labeled_fraud_test": 122,
+   "fraud_owners_test": 117,
+   "planted gain": {
+    "every node once": 0.0,
+    "every owner once": 0.0
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.04959329794535725,
+     "every owner once": 0.05168350255933356
+    },
+    "rewired": {
+     "every node once": 0.046786595694496246,
+     "every owner once": 0.049470603146381506
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.0028067022508610068,
+      -0.01091639905941638,
+      0.012861576472109788
+     ],
+     "every owner once": [
+      0.002212899412952052,
+      -0.011977404360083169,
+      0.01163565242586422
+     ]
+    }
+   }
+  },
+  {
+   "setting": "weak",
+   "seed": 39,
+   "labeled_fraud_test": 135,
+   "fraud_owners_test": 132,
+   "planted gain": {
+    "every node once": 0.015143698201485353,
+    "every owner once": 0.014949053199946286
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.060832224532234844,
+     "every owner once": 0.06467229233596364
+    },
+    "rewired": {
+     "every node once": 0.06289534369366141,
+     "every owner once": 0.06710134416751071
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      -0.0020631191614265687,
+      -0.02917951251847684,
+      0.027538837006695325
+     ],
+     "every owner once": [
+      -0.002429051831547069,
+      -0.031196181873584295,
+      0.027778229752372936
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong",
+   "seed": 39,
+   "labeled_fraud_test": 139,
+   "fraud_owners_test": 139,
+   "planted gain": {
+    "every node once": 0.09500977298480001,
+    "every owner once": 0.0959749896685302
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.11179319286956321,
+     "every owner once": 0.11334361307556635
+    },
+    "rewired": {
+     "every node once": 0.0806038287813708,
+     "every owner once": 0.08426836638499795
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.03118936408819241,
+      -0.004666657210572763,
+      0.06191688899346137
+     ],
+     "every owner once": [
+      0.029075246690568407,
+      -0.00871241988809971,
+      0.061104183440443854
+     ]
+    }
+   }
+  },
+  {
+   "setting": "strong, 30% of fraud missed",
+   "seed": 39,
+   "labeled_fraud_test": 87,
+   "fraud_owners_test": 87,
+   "planted gain": {
+    "every node once": 0.15738478594308164,
+    "every owner once": 0.1595393670886277
+   },
+   "auprc": {
+    "real": {
+     "every node once": 0.1053682809818518,
+     "every owner once": 0.10960118259673644
+    },
+    "rewired": {
+     "every node once": 0.05858276783225615,
+     "every owner once": 0.0607286245914431
+    }
+   },
+   "gain": {
+    "who is linked": {
+     "every node once": [
+      0.046785513149595656,
+      -0.015597664390398733,
+      0.11159151623475899
+     ],
+     "every owner once": [
+      0.048872558005293346,
+      -0.014953981659191212,
+      0.11223363043298679
+     ]
+    }
+   },
+   "gain on the true fraud": {
+    "who is linked": {
+     "every node once": [
+      0.0539977609931363,
+      -0.0021746177635962923,
+      0.10676911430670787
+     ],
+     "every owner once": [
+      0.05594342158920432,
+      -0.0010788198865515901,
+      0.10922891225584117
+     ]
+    }
+   }
+  }
+ ]
+}

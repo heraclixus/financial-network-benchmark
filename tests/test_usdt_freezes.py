@@ -99,3 +99,16 @@ def test_time_order_keeps_a_late_freeze_out_of_training():
     g = Freezes(none, none, none, np.array([1, 2, 3, 9, 10, 3]), none, none, none, none, np.array([4, 5, 20, 12, -1, -1]), none, none, np.arange(6), none, none, none)
     train, test, unknown = time_order(g, 0.5)
     assert train.tolist() == [True, True, False, False, False, True] and test.tolist() == [False, False, False, True, True, False] and unknown.tolist() == [False, False, True, False, False, False]
+
+
+def test_rewiring_exchanges_only_like_for_like(made_up):
+    from benchmark.diagnostics.edge_control import freezes_task, rewire_links
+
+    g, _, _ = made_up
+    t, k = freezes_task(g), len(g.label_time)
+    new = rewire_links(t.links, True, t.stratum, np.random.default_rng(0))
+    assert new.shape[1] > 0.95 * t.links.shape[1] and (new != t.links[:, : new.shape[1]]).any()
+    for side in (0, 1):  # a labeled wallet keeps its number of links each way, and never gets another labeled one
+        assert (np.bincount(new[side], minlength=len(g.y))[:k] <= np.bincount(t.links[side], minlength=len(g.y))[:k]).all()
+    assert not ((new < k).all(axis=0)).any() and (abs(g.node_time[new[0]] - g.node_time[new[1]]) < 30 * DAY).all()
+    assert (t.y[:k] >= 0).all() and (t.y[k:] == -1).all() and not t.in_time[0][1][k:].any()

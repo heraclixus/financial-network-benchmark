@@ -6,7 +6,7 @@ Working so far:
 - the FiGraph converter and task B1 (does a company without a fraud label get one next year?);
 - label audits of the seven core graphs and FDCompCN, which left the core (DESIGN.md 6.1, 6.2 and 7.6): what their labels measure, how far one-line rules get,
   and what is left of a score when whole wallets, companies or the future are held out;
-- a control that separates the number of links from who is linked, on six core graphs and FDCompCN (DESIGN.md 6.3);
+- a control that separates the number of links from who is linked, on the seven core graphs and FDCompCN (DESIGN.md 6.3);
 - a test of that control on planted fraud, where the answer is known (DESIGN.md 6.4). On the wallet graph the usual signs
   of a gain were false too often, so a gain now has to exceed every false one seen on the same graph;
 - wallets frozen by Tether as a new core graph, the only one with real label dates: audited, converted, with a card (DESIGN.md 7.6, `cards/usdt_freezes.md`);
