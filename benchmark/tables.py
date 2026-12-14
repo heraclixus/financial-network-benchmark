@@ -37,6 +37,17 @@ def power() -> None:
         print(f"| {r['exposure']} | {r['delay']} | {r['planted_ratio']} | {r['found_at_p_0.05']:.0%} | {r['mean_auroc_gain']:+.3f} |")
 
 
+def audits() -> None:
+    print("\nLabel audits, median (lowest to highest) over the draws\n")
+    print("| Graph | Label | Split | Method | AUROC | AUPRC | F1 |")
+    print("|---|---|---|---|---|---|---|")
+    for graph, name in (("Bitcoin-M", "bitcoin_m"), ("Elliptic++ wallets", "wallets")):
+        for r in json.loads(Path(f"results/audit_{name}.json").read_text())["splits"]:
+            cells = [f"{r[k][0]:.3f}" + (f" ({r[k][1]:.3f} to {r[k][2]:.3f})" if r["runs"] > 1 else "") for k in ("auroc", "auprc", "f1")]
+            print(f"| {graph} | {r.get('label', 'published')} | {r['split']} | {r['method']} | " + " | ".join(cells) + " |")
+
+
 if __name__ == "__main__":
     spread()
     power()
+    audits()
