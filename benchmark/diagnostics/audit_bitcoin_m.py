@@ -1,10 +1,6 @@
 """What the labels of Bitcoin-M (DIAM) measure. Writes results/audit_bitcoin_m.json in about 5 minutes.
 
-    curl -LO https://huggingface.co/datasets/Tommy-DING/crypto-illicit-account-detection-multigraphs/resolve/2b78597327f14cc21cb43d4934a6023045a5cfa4/BitcoinM_graph_dict.npz
-    python -m benchmark.diagnostics.audit_bitcoin_m BitcoinM_graph_dict.npz
-
-The columns of edge_attr are, in the file, number of inputs, number of outputs, input amount, output amount, time.
-The readme lists the amounts first.
+    python -m benchmark.diagnostics.audit_bitcoin_m BitcoinM_graph_dict.npz      (see benchmark/datasets/bitcoin_m.py)
 """
 from __future__ import annotations
 
@@ -16,29 +12,27 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-from benchmark.diagnostics.entities import concentration, joined, lookup, rebuild_transactions, verify
+from benchmark.datasets.bitcoin_m import load
+from benchmark.diagnostics.entities import concentration, lookup
 from benchmark.diagnostics.holdout import neighbor_means, scored, splits, summary, trees
 from benchmark.diagnostics.labels import neighbor_labels, undirected
 from benchmark.diagnostics.rules import single_columns
 
-SHA256 = "c8400675d350e149e3504896f5b19b54e050569042ada45ba4b925a0a595caf4"
 SHARE = 0.5  # the source paper trains on half of the labeled nodes
 SEEDS = 10
 HIDDEN_SEEDS = 7
 
 
 def main(path: str, out: str = "results/audit_bitcoin_m.json") -> None:
-    z = np.load(verify(Path(path), SHA256), allow_pickle=False)
-    edges, attr, y, x = z["edge_index"], z["edge_attr"], z["y"].astype(np.int64), z["X"].astype(np.float32)
+    g = load(path)
+    x, y, edges, wallet = g.x, g.y, g.edges, g.wallet
     n, lab = len(y), y >= 0
-    tx = rebuild_transactions(edges, attr[:, [0, 1, 4]], attr[:, 2], attr[:, 3])
-    wallet = joined(edges[0], tx, n)
     pairs = undirected(edges)
     inside = wallet[pairs[0]] == wallet[pairs[1]]
     ends = y[pairs]
     res = {
-        "first_and_last_time": [datetime.fromtimestamp(t, timezone.utc).isoformat() for t in (attr[:, 4].min(), attr[:, 4].max())],
-        "transactions_rebuilt": int(tx.max() + 1),
+        "first_and_last_time": [datetime.fromtimestamp(t, timezone.utc).isoformat() for t in (g.time.min(), g.time.max())],
+        "transactions_rebuilt": int(g.tx.max() + 1),
         "wallets": concentration(wallet, y),
         "pairs_inside_one_wallet": {name: float(inside[s].mean()) for name, s in {
             "positive_positive": (ends == 1).all(axis=0), "normal_normal": (ends == 0).all(axis=0),

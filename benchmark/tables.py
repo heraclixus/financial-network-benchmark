@@ -38,16 +38,39 @@ def power() -> None:
 
 
 def audits() -> None:
+    read = lambda name: json.loads(Path(f"results/audit_{name}.json").read_text())
+    core = read("core")
+    tables = [("Bitcoin-M", read("bitcoin_m")["splits"]), ("Elliptic++ wallets", read("wallets")["splits"])]
+    tables += [(graph, core[graph]["splits"]) for graph in core]
+    tables.insert(3, ("T-Finance, active accounts", core["T-Finance"]["splits_active_accounts_only"]))
     print("\nLabel audits, median (lowest to highest) over the draws\n")
     print("| Graph | Label | Split | Method | AUROC | AUPRC | F1 |")
     print("|---|---|---|---|---|---|---|")
-    for graph, name in (("Bitcoin-M", "bitcoin_m"), ("Elliptic++ wallets", "wallets")):
-        for r in json.loads(Path(f"results/audit_{name}.json").read_text())["splits"]:
+    for graph, rows in tables:
+        for r in rows:
             cells = [f"{r[k][0]:.3f}" + (f" ({r[k][1]:.3f} to {r[k][2]:.3f})" if r["runs"] > 1 else "") for k in ("auroc", "auprc", "f1")]
             print(f"| {graph} | {r.get('label', 'published')} | {r['split']} | {r['method']} | " + " | ".join(cells) + " |")
+
+
+def edge_control() -> None:
+    print("\nDoes it help to know who is linked? AUPRC, median of the draws; gain with lowest to highest draw\n")
+    print("| Graph | Split | Measure | Features | + number of links | + neighbors' features | same, links rewired | Gain from who is linked | Between owners only |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for path in sorted(Path("results/edge_control").glob("*.json")):
+        for task, t in json.loads(path.read_text()).items():
+            for split, r in t["splits"].items():
+                given, gains = r["inputs"], r["gains"]
+                null = given.get("rewired in strata", given["rewired"])
+                for m, name in (("auprc", "every node once"), ("auprc_by_owner", "every owner once")):
+                    if m not in given["own"]:
+                        continue
+                    cell = lambda g: f"{g[m]['draws'][0]:+.3f} ({g[m]['draws'][1]:+.3f} to {g[m]['draws'][2]:+.3f}), {g[m]['draws_above_zero']}/{g[m]['of']}" if g else ""
+                    print(f"| {path.stem}, {task} | {split} | {name} | " + " | ".join(f"{x[m][0]:.3f}" for x in (given["features"], given["own"], given["real"], null))
+                          + f" | {cell(gains['who is linked'])} | {cell(gains.get('who is linked, between owners'))} |")
 
 
 if __name__ == "__main__":
     spread()
     power()
     audits()
+    edge_control()

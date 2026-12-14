@@ -4,8 +4,9 @@ A benchmark for financial risk on networks: fraud, default and illicit flows. In
 
 Working so far:
 - the FiGraph converter and task B1 (does a company without a fraud label get one next year?);
-- label audits of Elliptic, the Elliptic++ wallets and Bitcoin-M: what their labels measure, and what is left of a score
-  when whole wallets or the future are held out.
+- label audits of the six core graphs and FDCompCN, which left the core (DESIGN.md 6.1 and 6.2): what their labels measure, how far one-line rules get,
+  and what is left of a score when whole wallets, companies or the future are held out;
+- a control that separates the number of links from who is linked, on all seven graphs (DESIGN.md 6.3).
 
 ```
 uv sync
@@ -13,8 +14,10 @@ uv run python -m benchmark.datasets.figraph       # download 220 MB, verify, con
 uv run pytest
 uv run python -m benchmark.temporal.run_spread    # writes results/spread.json, about half an hour
 uv run python -m benchmark.temporal.power_spread  # positive control, about five minutes
-uv run python -m benchmark.diagnostics.audit_bitcoin_m <file>    # download commands are in the two modules
+uv run python -m benchmark.diagnostics.audit_bitcoin_m <file>    # download commands are in the modules
 uv run python -m benchmark.diagnostics.audit_wallets <folder>
+uv run python -m benchmark.diagnostics.audit_core <tfinance.npz> <fdcompcn.npz> <dgraphfin.npz>
+uv run python -m benchmark.diagnostics.edge_control <graph> <file or folder>
 uv run python -m benchmark.tables
 ```
 
