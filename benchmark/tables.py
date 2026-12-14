@@ -69,8 +69,29 @@ def edge_control() -> None:
                           + f" | {cell(gains['who is linked'])} | {cell(gains.get('who is linked, between owners'))} |")
 
 
+def planted() -> None:
+    print("\nDoes the links test tell the truth? Fraud planted in real graphs, AUPRC gain from who is linked, median (lowest to highest) over the plants\n")
+    print("| Graph | Planted | Judged on | Measure | Counted | Gain if the signal were read off exactly | Gain measured | Claimed |")
+    print("|---|---|---|---|---|---|---|---|")
+    ten = sorted(Path("results/planted").glob("*_ten_draws.json"))
+    for path in sorted(set(Path("results/planted").glob("*.json")) - set(ten)):
+        for setting, r in json.loads(path.read_text())["summary"].items():
+            for kind, judged in (("gain", "the label"), ("gain on the true fraud", "the true fraud")):
+                for measure, by in r.get(kind, {}).items():
+                    for count, g in by.items():
+                        cell = lambda v: f"{v[0]:+.3f} ({v[1]:+.3f} to {v[2]:+.3f})"
+                        print(f"| {path.stem} | {setting} | {judged} | {measure} | {count} | {cell(r['planted gain'][count])} | {cell(g['gain'])} | {g['claimed']} of {r['plants']} |")
+    for path in ten:
+        print(f"\n{path.stem}: how often each rule claims a gain\n")
+        for setting, by in json.loads(path.read_text())["summary"].items():
+            for measure, g in by.items():
+                if measure != "plants":
+                    print(f"- {setting}; {measure}: " + ", ".join(f"{k} {v} of {by['plants']}" for k, v in g.items() if k != "gain"))
+
+
 if __name__ == "__main__":
     spread()
     power()
     audits()
     edge_control()
+    planted()
