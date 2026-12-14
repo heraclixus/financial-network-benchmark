@@ -1,6 +1,6 @@
 """Audit of "frozen by Tether" as a label: is it made by the links? (DESIGN.md 7.6, questions 1 to 5)
 
-    uv run --no-project --with duckdb --with pandas --with scikit-learn python pilot/usdt_freeze_audit.py <folder of usdt_extract.py> <freeze events .csv> [threads]
+    uv run --no-project --with duckdb --with pandas --with scikit-learn python pilot/usdt_freeze_audit.py <folder of benchmark/datasets/usdt_transfers.py> <freeze events .csv> [threads]
 
 Freeze events: BitOK, CC BY 4.0, Ethereum, from May 2024. Freezes before that are not in the file, so some older frozen addresses
 pass as normal. Holds wallet addresses only. Prints counts; writes nothing.

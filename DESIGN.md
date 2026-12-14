@@ -105,7 +105,7 @@ licence terms, and checksums of the converted files.
 | Elliptic++ wallets | Bitcoin address; address pays address | 822,942 | 2.78M one-way pairs | 55 | published: 265,354 (5.4%); payer label, used here (6.1): 172,848 (6.8%) | direction; first and last block per address | not in any benchmark; piloted |
 | Bitcoin-M (DIAM) | Bitcoin address; transaction | 2,527,649 | 14.7M one-way pairs from 19.2M transactions | 56 | 259,956 (18.1%) | direction, amount, time per transaction | not in any benchmark; piloted |
 | FiGraph | listed company and related entities; investment, audit, supply chain | 236,692 (5,254 companies) | 1.04M over 9 yearly snapshots | 772 on companies | 33,664 company-years (4.6%) | edge types; yearly snapshots | to do; licence CC BY-NC 4.0 |
-| Frozen USDT wallets | Ethereum address; transfer of 1 USDT or more | 1,092 frozen addresses, normal ones of similar size, and whoever they deal with; to be fixed by the converter | from 209M transfers, 2022 to October 2025 | to be computed as of any block | 1,092 frozen; about ten normal ones each | direction, amount, block; **date of every label** | not in any benchmark; audited (7.6), converter to do |
+| Frozen USDT wallets | Ethereum address at one block; transfers of 1 USDT or more between two of them up to then | 158,894 in 11,668 small networks | 461,650 one-way pairs, from 209M transfers | 13, as of the block | 11,668 (9.4%), one per network | direction, amount, count, block; **date of every label** | not in any benchmark; converted, card written |
 
 Caveats that go into the dataset cards:
 - **Frozen USDT wallets** join the core under three conditions (7.6): normal wallets are matched on number of transfers and
@@ -378,8 +378,8 @@ What the pilot suggests the paper can show with these:
   0.16, 0.04, 0.14 and 0.06. The loan graph is at 0.007, the two company graphs at 0.003 or less. On the payment graphs a
   fraud neighbor is still strong evidence (+1.9 to +3.0 nats), but few nodes have one. For T-Finance leaving accounts out is a
   choice, not a correction: the inactive ones may be a real group that pays each other.
-- **Neighbors' features help where their labels say little.** Who is linked helps on all payment graphs and on the loan
-  graph, and not on the two company graphs (6.3). The wallet graph has the lowest label informativeness of the payment
+- **Neighbors' features help where their labels say little.** Who is linked helps on three of the four payment graphs and on the
+  loan graph, not on Elliptic or the two company graphs (6.3, 6.4). The wallet graph has the lowest label informativeness of the payment
   graphs and by far the largest gain, so item 1 does not predict it.
 - One fraud label on a neighbor carries 4 to 48 times the evidence of one normal label on the payment and loan
   graphs (corrected rows).
@@ -513,9 +513,8 @@ rewired ones. Rewiring keeps every node's number of links and exchanges links on
 test finds links that matter and finds nothing where links are random (`tests/test_edge_control.py`).
 
 **Read with 6.4.** On planted fraud in the wallet graph this test claims gains that are not there, because its intervals are too narrow. On the wallet
-graph the gain per owner is far beyond the largest false one. On T-Finance the test holds. The other small gains in bold below
-(wallets with owners held out, Elliptic, DGraph-Fin: +0.008 to +0.028) and Bitcoin-M's +0.109 are not claims yet: bold means "above zero
-in every draw", which planted fraud shows to be too lenient. The rule is now (c) of 6.4, and its limit has to be run for each graph.
+graph the gain per owner is far beyond the largest false one. Bold below means "above zero in every draw", which planted fraud shows to be too
+lenient. A gain is claimed only beyond the limit of 6.4: that holds for the wallets, Bitcoin-M, T-Finance and DGraph-Fin, **not for Elliptic**.
 
 AUPRC, median of the draws. Gain: real minus rewired, with the lowest and highest draw. Where nodes have owners, every owner
 counts once, because a few owners with hundreds of nodes otherwise make the result.
@@ -533,7 +532,7 @@ counts once, because a few owners with hundreds of nodes otherwise make the resu
 | FiGraph | companies held out | 0.184 | 0.184 | 0.173 | 0.176 | +0.001 (-0.025 to +0.017) |
 | | time order | 0.313 | 0.311 | 0.284 | 0.262 | +0.020 (-0.017 to +0.039) |
 
-- **Who is linked helps on every payment graph and on the loan graph**, in every draw of the rows in bold.
+- **Who is linked helps on the wallets, Bitcoin-M, T-Finance and the loan graph.** Elliptic does not pass the limit of 6.4.
 - **It is not an owner compared with itself.** Without links inside one owner the gain is +0.299 and +0.027 on the wallets,
   +0.093 on Bitcoin-M and +0.010 on Elliptic.
 - **On the wallet graph the links are worth most in time order, and the gain survives without the future** (next table).
@@ -661,8 +660,25 @@ printed without claims.
 on the same graph and split. Ten draws do not cure the interval: they change the model and the rewiring, not the labels, and it is the labels
 that make the gains vary. The price is power: a strong planted signal is found in 10 of 40 plants, so "no claim" never means "no gain".
 
-Under rule (c): the wallets' gain in time order, +0.264, stands (limit +0.035). T-Finance's +0.018 and +0.095 stand (limit +0.012).
-The limits for Bitcoin-M, Elliptic, DGraph-Fin and the wallets with owners held out are still to be run; until then no claim is made there.
+**Verdicts under rule (c)** (`results/planted/`, 40 plants per graph and split, every owner counted once where there are owners):
+
+| Graph | Split | Real gain (6.3) | Limit: largest false gain | Claim | Found, strong signal, one draw |
+|---|---|---|---|---|---|
+| Elliptic++ wallets, as-of | time order | +0.264 | +0.035 | **yes** | 18 of 40 |
+| | owners held out | +0.028 | +0.019 | **yes** | 27 of 40 |
+| Bitcoin-M | wallets held out | +0.109 | +0.007 | **yes** | 27 of 40 |
+| T-Finance, `x1` above 38 | random | +0.095 | +0.012 | **yes** | 37 of 40 |
+| T-Finance, all accounts | random | +0.018 | +0.012 | **yes** | 37 of 40 |
+| Elliptic, local features | time order | +0.012 | +0.019 | **no** | 39 of 40 |
+| DGraph-Fin | random | +0.008 | +0.002 | **yes** | 40 of 40 |
+
+- **Elliptic's gain is withdrawn.** It was above zero in all ten draws, and gains of that size also turn up where links mean nothing. The same test finds a
+  strong planted signal there in 39 of 40 plants, so if the links add to the features it is not by much.
+- **Labels made by links do produce false claims**, which the wallets and T-Finance had not shown. On DGraph-Fin, with nothing in the links and the label copied along
+  them, the interval claims a gain in 15 of 40 plants against 3 without copying, and 6 exceed the limit, up to +0.003. The real gain is above that. So rule (c) does not
+  replace the label audit.
+- T-Finance's limit was run on all accounts and is also used for the accounts with `x1` above 38.
+- Counting addresses instead of owners, the limits are +0.12 to +0.18 on the wallets and Bitcoin-M. No gain counted that way can be claimed.
 
 ## 7. Track B: risk over time
 
@@ -846,7 +862,7 @@ are handed to police or victims.
 label, as for EthereumHeist (7.4). No source read says that this is the practice. One analysis found that 91 of 151 frozen addresses had received
 money from other frozen ones. Normal wallets are unlabeled: "not frozen" is not "clean".
 
-**Fixed before any link was computed** (data: `pilot/usdt_extract.py`, all USDT transfers on Ethereum from January 2022 to October
+**Fixed before any link was computed** (data: `benchmark/datasets/usdt_transfers.py`, all USDT transfers on Ethereum from January 2022 to October
 2025; `pilot/usdt_freeze_audit.py`). Transfers below 1 USDT are dropped, because spam transfers of nothing link strangers. An address is
 looked at as it stood at its last transfer before its freeze. *Random controls*: ten addresses never frozen and active in
 the 30 days up to then. *Matched controls*: ten that also have the same number of transfers and amount received, in classes. Addresses with more
@@ -886,7 +902,18 @@ Looked at after these results, so exploratory: the seven quantities of question 
 it measured age in a way that gave the label away; fixed in the script.
 
 **Decided on 2026-12-14:** it joins the core, under three conditions. Normal wallets are matched on number of transfers and amount received; groups are held out whole;
-the freeze date is used as the date the label arrives. It is the only graph of the benchmark with real label dates. Limits: freezes before May 2024 are missing from the
+the freeze date is used as the date the label arrives. It is the only graph of the benchmark with real label dates. 
+
+**The graph** (`benchmark/datasets/usdt_freezes.py`, card in `cards/usdt_freezes.md`). Every labeled wallet has its own small network: the 200 wallets it
+dealt with most recently and the transfers among them, all as they stood at one block. Two steps out would pull in most of the network through the
+exchanges. So methods that look further than direct contacts see little more here. 1,092 frozen wallets in 487 groups, 10,576 normal ones, ten for each frozen one where there are ten. Split by the block at which 70% of the
+freezes had happened: 8,787 to train (765 frozen), 2,752 to test (198 frozen, 109 groups), 48 frozen later and not yet known on the day of the split, 81 left out
+because their group was seen before. The medians of count, amount, balance and age equal those of the audit, which computes them by another route.
+
+A first look, not a result: boosted trees on a wallet's own features reach AUROC 0.87 and AUPRC 0.35 in time order, at 7.2% frozen. Best single feature:
+balance, 0.78. Whether links add to it will be judged by rule (c) of 6.4, with its own limit.
+
+Limits: freezes before May 2024 are missing from the
 list, so some old frozen addresses count as normal; 47 were unfrozen later; Ethereum only, while most freezes are on Tron; normal is not clean.
 
 ## 8. Methods (Track A)
@@ -964,7 +991,7 @@ Venue: a datasets-and-benchmarks track (NeurIPS or KDD). To decide with the time
 
 1. **Label audit.** Done for the seven core graphs and FDCompCN (6.1, 6.2, 7.6). Open: the question to the authors of T-Finance, and the
    open points of 4.2.
-2. **Datasets.** Converters and cards for the five piloted core graphs and FiGraph; next the frozen USDT wallets; then the
+2. **Datasets.** Converters and cards for the five piloted core graphs and FiGraph; the frozen USDT wallets are converted; then the
    secondary graphs.
 3. **Protocols and metrics.** Fixed test sets, draws, time splits with the as-of rule, delay, grouped splits,
    fraud-only labels, alert-budget metrics, tests.

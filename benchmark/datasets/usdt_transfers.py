@@ -1,6 +1,6 @@
 """Keep the USDT transfers of a hosted copy of all Ethereum transfers, one small file per source file.
 
-    uv run --no-project --with duckdb python pilot/usdt_extract.py <folder> <first month> <last month>      e.g. 2023-05 2025-10
+    uv run --group usdt python -m benchmark.datasets.usdt_transfers <folder> <first month> <last month>      data/usdt/transfers 2022-01 2025-10
 
 Source: BlockDB/ETH-and-ERC20-Transfers-Ethereum-Cryptocurrency-Data on Hugging Face, CC BY 4.0, about 12 GB a month, read
 over the network; the columns needed are fetched. The site allows 3,000 requests in five minutes for one internet address, which a whole
