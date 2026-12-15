@@ -89,9 +89,101 @@ def planted() -> None:
                     print(f"- {setting}; {measure}: " + ", ".join(f"{k} {v} of {by['plants']}" for k, v in g.items() if k != "gain"))
 
 
+def yardsticks() -> None:
+    """Section 8: medians over the draws, and the three questions with the rule "better in at least 90% of the draws"."""
+    rows = [json.loads(line) for path in sorted(Path("results/yardsticks").glob("*.jsonl")) for line in path.read_text().splitlines()]
+    if not rows:
+        return
+    import numpy as np
+
+    budget = lambda r: {"L0": "none", "L1": f"{100 * r['budget']:g}%", "L1+": f"{r['budget']:g} fraud", "L2": "60%"}[r["regime"]]
+    for graph in dict.fromkeys(r["graph"] for r in rows):
+        mine = [r for r in rows if r["graph"] == graph]
+        m = "auprc_by_owner" if "auprc_by_owner" in mine[0] else "auprc"
+        ref = next(r for r in mine if r["method"] == "isolation forest")
+        print(f"\nYardsticks on {graph}: {m.upper().replace('_BY_OWNER', ', every owner once')}, median of {len(ref['draw'])} draws. "
+              f"Test: {ref['test'][0]} nodes, {ref['test_fraud'][0]} fraud. Label-free reference: {np.median(ref[m]):.3f}\n")
+        for source in [s for s in dict.fromkeys(r["source"] for r in mine) if s != "none"]:
+            cells = [r for r in mine if r["source"] == source]
+            budgets = list(dict.fromkeys(budget(r) for r in cells))
+            print(f"Source {source}\n\n| Method | " + " | ".join(budgets) + " |\n|---|" + "---|" * len(budgets))
+            for method in dict.fromkeys(r["method"] for r in cells):
+                by = {budget(r): r for r in cells if r["method"] == method}
+                print(f"| {method} | " + " | ".join(f"{np.median(by[b][m]):.3f}" if b in by else "" for b in budgets) + " |")
+            fraud = {budget(r): int(np.median(r["revealed_fraud"])) for r in cells if r["method"] == "random forest"}
+            print("| fraud labels revealed | " + " | ".join(str(fraud.get(b, "")) for b in budgets) + " |")
+            below = {budget(r): sum(a < b for a, b in zip(r[m], ref[m])) for r in cells if r["method"] == "xgboost, graph"}
+            print("| draws where xgboost, graph is below the reference | " + " | ".join(f"{below[b]} of {len(ref[m])}" for b in budgets) + " |\n")
+
+
 if __name__ == "__main__":
     spread()
     power()
     audits()
     edge_control()
     planted()
+    yardsticks()
+    questions()
+
+
+def questions() -> None:
+    """Section 8, questions (a) to (c), with the rule fixed before the runs: better when it wins in at least 90% of the draws.
+    Under (a) and (c) the two sides saw the same labels in each draw; under (b) they did not (R and T draw from different pools),
+    so there a draw is paired with the draw of the same number."""
+    rows = [json.loads(line) for path in sorted(Path("results/yardsticks").glob("*.jsonl")) for line in path.read_text().splitlines()]
+    if not rows:
+        return
+    import math
+
+    import numpy as np
+
+    budget = lambda r: {"L1": f"{100 * r['budget']:g}%", "L1+": f"{r['budget']:g} fraud", "L2": "60%"}[r["regime"]]
+
+    def call(a: list, b: list) -> str:
+        """+ when a wins in at least 90% of the draws, - when b does, . otherwise."""
+        need = math.ceil(0.9 * len(a))
+        win, lose = sum(x > y for x, y in zip(a, b)), sum(y > x for x, y in zip(a, b))
+        return "+" if win >= need else "-" if lose >= need else "."
+
+    for graph in dict.fromkeys(r["graph"] for r in rows):
+        mine = [r for r in rows if r["graph"] == graph]
+        m = "auprc_by_owner" if "auprc_by_owner" in mine[0] else "auprc"
+        ref = next(r for r in mine if r["method"] == "isolation forest")
+        cell = {(r["source"], budget(r), r["method"]): r for r in mine if r["method"] != "isolation forest"}
+        sources = [s for s in dict.fromkeys(r["source"] for r in mine) if s != "none"]
+        methods = list(dict.fromkeys(r["method"] for r in mine if r["method"] != "isolation forest"))
+        budgets = list(dict.fromkeys(budget(r) for r in mine if r["method"] != "isolation forest" and r["source"] != "N"))
+        print(f"\n{graph}: {m}, {len(ref['draw'])} draws; label-free reference {np.median(ref[m]):.3f} (AUROC {np.median(ref['auroc']):.3f})\n")
+        print("(a) methods better than the reference, of " + str(len(methods)) + "; xgboost, graph: share of its 60% gain over the reference\n")
+        print("| Source | " + " | ".join(budgets) + " |\n|---|" + "---|" * len(budgets))
+        for s in sources:
+            out = []
+            for b in budgets:
+                if (s, b, "xgboost") not in cell:
+                    out.append("")
+                    continue
+                n = sum(call(cell[(s, b, k)][m], ref[m]) == "+" for k in methods)
+                top, low = np.median(cell[("R" if s == "N" else s, "60%", "xgboost, graph")][m]), np.median(ref[m])
+                share = (np.median(cell[(s, b, "xgboost, graph")][m]) - low) / (top - low)
+                out.append(f"{n}; {share:.0%}")
+            print(f"| {s} | " + " | ".join(out) + " |")
+        if len(sources) > 1 and "R" in sources:
+            print("\n(b) R against the other sources, same method and budget: + R better. Methods in order: " + ", ".join(methods) + "\n")
+            print("| Source | " + " | ".join(budgets) + " |\n|---|" + "---|" * len(budgets))
+            for s in sources[1:]:
+                print(f"| R vs {s} | " + " | ".join("".join(call(cell[("R", b, k)][m], cell[(s, b, k)][m]) for k in methods) if (s, b, methods[0]) in cell else "" for b in budgets) + " |")
+            if "T" in sources and "T+d" in sources:
+                print("| T vs T+d | " + " | ".join("".join(call(cell[("T", b, k)][m], cell[("T+d", b, k)][m]) for k in methods) for b in budgets) + " |")
+            if "N" in sources and "T" in sources:
+                print("| N vs T | " + "".join(call(cell[("N", "5%", k)][m], cell[("T", "5%", k)][m]) for k in methods) + " (5% only) |")
+        print("\n(c) does the graph help: + with links or neighbors better than features alone, same learner, same labels\n")
+        print("| Source | Comparison | " + " | ".join(budgets) + " |\n|---|---|" + "---|" * len(budgets))
+        for s in sources:
+            for learner in ("random forest", "xgboost"):
+                for kind in ("links", "graph"):
+                    out = [call(cell[(s, b, f"{learner}, {kind}")][m], cell[(s, b, learner)][m]) if (s, b, learner) in cell else "" for b in budgets]
+                    print(f"| {s} | {learner}, {kind} | " + " | ".join(out) + " |")
+            for name in [k for k, v in cell[(s, budgets[0] if s != "N" else "5%", "xgboost")].items() if isinstance(v, list) and v and isinstance(v[0], dict)]:
+                mm = m if m in cell[(s, budgets[0] if s != "N" else "5%", "xgboost")][name][0] else "auprc"
+                out = [call([d[mm] for d in cell[(s, b, "xgboost, graph")][name]], [d[mm] for d in cell[(s, b, "xgboost")][name]]) if (s, b, "xgboost") in cell else "" for b in budgets]
+                print(f"| {s} | xgboost, graph; {name} | " + " | ".join(out) + " |")
